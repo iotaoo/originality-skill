@@ -22,6 +22,8 @@
 │   ├── SD-10-OPS.md
 │   ├── SD-CHANGELOG.md
 │   ├── COMMAND-LOG.md        # 本项目流程命令留痕（逐命令追加）
+│   ├── assets/ui/            # gen ui 生成的 SVG 线框评审物料（P<n>-<slug>.svg）
+│   ├── assets/test/          # gen test 默认生成的测试快照证据（C<n>-result.png 等，--no-snapshot 可关闭）
 │   └── archive/<期次>/       # release/archive 归档（文档类）
 ├── source/                   # 只读原始材料存放处（预建，含 README 说明用途）
 │   └── README.md

@@ -62,7 +62,7 @@ def cmd_next(reg, project_dir):
     task_ids = task_id_set(task_text)
     print("阶段进度（启用阶段）：")
     for s in enabled:
-        doc = os.path.join(project_dir, s["template"])
+        doc = os.path.join(docs, s["template"])
         exists = os.path.exists(doc)
         print(f'  {s["id"]} {s["name"]:<8} 文档{"存在" if exists else "缺失"}')
     done = [n for n in sorted(plan_ids, key=int) if re.search(rf"\bT{n}\b[^\n]*✅", plan_text)]

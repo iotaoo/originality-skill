@@ -59,6 +59,7 @@ description: 管理软件项目从需求、产品设计、计划、编码执行�
 - `core/engine-rules.md`：阶段推进、确认门、回写顺序、状态符号、`create project`/`resume`/`confirm` 的通用流程。
 - `core/stages/*.md`：各阶段规则（六段协议），仅在处理对应阶段时读取。
 - `core/change-rules.md` / `core/archive-rules.md`：变更治理与归档续期。
-- `templates/SD-*.md`：各阶段文档模板；`scripts/stage_registry.py` 可列可用阶段与进度。
+- `templates/SD-*.md`：各阶段文档模板；`templates/COMMAND-LOG.md`：流程命令留痕模板（原则 8）；`templates/source-README.md`：`source/` 只读原始材料说明模板。
+- `scripts/stage_registry.py` 可列可用阶段与进度。
 - `scripts/validate_docs.py`：文档回写后运行，只校验结构不判断语义（PASS/WARN/FAIL，退出码 0/1/2）。调用：`python3 scripts/validate_docs.py <project_dir> <skill_root>`。
 - `references/lifecycle-guide.md`：状态机图、六段协议、扩展新阶段指南。
