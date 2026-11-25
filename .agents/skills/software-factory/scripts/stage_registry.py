@@ -51,8 +51,11 @@ def cmd_next(reg, project_dir):
         print(f"项目目录不存在：{project_dir}")
         return 2
     enabled = [s for s in reg["stages"] if s["enabled"] and s["order"] > 0]
-    plan_path = os.path.join(project_dir, "SD-06-PLAN.md")
-    task_path = os.path.join(project_dir, "SD-07-TASK.md")
+    docs = os.path.join(project_dir, ".docs")
+    if not os.path.isdir(docs):
+        docs = project_dir  # 兼容旧布局
+    plan_path = os.path.join(docs, "SD-06-PLAN.md")
+    task_path = os.path.join(docs, "SD-07-TASK.md")
     plan_text = open(plan_path, encoding="utf-8").read() if os.path.exists(plan_path) else ""
     task_text = open(task_path, encoding="utf-8").read() if os.path.exists(task_path) else ""
     plan_ids = task_id_set(plan_text)

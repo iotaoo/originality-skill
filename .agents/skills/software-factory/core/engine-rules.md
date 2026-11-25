@@ -4,28 +4,34 @@
 
 ## 项目工作区
 
-`create project <name>` 时在用户指定根目录建：
+`create project <name>` 时在用户指定根目录建。**全部生成资料归拢 `.docs/`，让项目根目录只留 `code/` 与 `.docs/`，有迹可循**：
 
 ```
 <name>/
-├── SD-00-CONTEXT.md
-├── SD-01-REQUIREMENT.md
-├── SD-02-PRODUCT.md
-├── SD-03-UI.md
-├── SD-04-TECH-SELECT.md
-├── SD-05-ARCHITECTURE.md
-├── SD-06-PLAN.md
-├── SD-07-TASK.md
-├── SD-08-TEST.md
-├── SD-09-DEPLOY.md
-├── SD-10-OPS.md
-├── SD-CHANGELOG.md
-├── source/                 # 只读原始材料
-├── code/                   # SD-07 执行阶段落地的代码（仅此阶段可写）
-└── archive/<期次>/         # release/archive 生成
+├── .docs/                    # 所有流程生成资料（文档有迹可循）
+│   ├── SD-00-CONTEXT.md      # 跨会话导航摘要（交接枢纽）
+│   ├── SD-01-REQUIREMENT.md
+│   ├── SD-02-PRODUCT.md
+│   ├── SD-03-UI.md
+│   ├── SD-04-TECH-SELECT.md
+│   ├── SD-05-ARCHITECTURE.md
+│   ├── SD-06-PLAN.md
+│   ├── SD-07-TASK.md
+│   ├── SD-08-TEST.md
+│   ├── SD-09-DEPLOY.md
+│   ├── SD-10-OPS.md
+│   ├── SD-CHANGELOG.md
+│   ├── COMMAND-LOG.md        # 本项目流程命令留痕（逐命令追加）
+│   └── archive/<期次>/       # release/archive 归档（文档类）
+├── source/                   # 只读原始材料存放处（预建，含 README 说明用途）
+│   └── README.md
+└── code/                     # SD-07 执行阶段落地的代码（仅此阶段可写）
 ```
 
-各阶段文档在 `gen <stage>` 时按模板创建（注册表 `enabled` 的阶段才可 gen）。全部阶段当前已启用。
+- `source/` **预建**并内置 `README.md` 说明文件（按模板 `source-README.md` 拷入），用途写明"用户提供的只读原始材料（需求原文、参考截图、旧版本文档等），流程文档只引用不改写"；无原始材料时目录保留说明文件即可。
+- `.docs/COMMAND-LOG.md` 随 `create project` 按模板创建：每个流程命令执行后追加一行（时间、命令、作用、结果），只追加不回改——生成资料有迹可循。
+- 各阶段文档在 `gen <stage>` 时按模板创建（注册表 `enabled` 的阶段才可 gen）。全部阶段当前已启用。
+- 兼容：校验脚本对根目录直接放 SD 文档的旧布局同样识别（优先 `.docs/`）。
 
 ## 阶段推进流程
 

@@ -18,6 +18,7 @@ description: 管理软件项目从需求、产品设计、计划、编码执行�
 5. **回写顺序固定**：正式文档 → `SD-CHANGELOG.md` → `SD-00-CONTEXT.md`。
 6. **改码前先出方案**：说明文件、范围、思路、影响，获用户认可后才写代码；自检 + Review 双写后才允许回写 `✅`。
 7. **一阶段一会话，CONTEXT 是交接枢纽**：阶段 `confirm` 落盘后，主动建议用户开启新会话；会话上下文过长时也主动建议开新会话。新会话以 `resume` + CONTEXT 无缝接续。不同阶段借助"新会话 + 按需加载规则文件"实现上下文隔离，等效于子 Skill 而不增加入口复杂度。
+8. **流程命令留痕**：每个流程命令（gen/retry/confirm/T/change/release/archive/resume 及脚本调用）实际执行后，向 `.docs/COMMAND-LOG.md` 追加一行（时间、命令、作用、结果），保证生成资料有迹可循。
 
 ## 命令分发表
 
@@ -25,7 +26,7 @@ description: 管理软件项目从需求、产品设计、计划、编码执行�
 
 | 命令 | 读取规则 | 执行内容 | 推进条件 |
 |---|---|---|---|
-| `create project <name>` | `core/engine-rules.md` | 建项目工作区，生成 `SD-00-CONTEXT.md`、`SD-01-REQUIREMENT.md` 模板，初始化 CHANGELOG | 初始动作 |
+| `create project <name>` | `core/engine-rules.md` | 建项目工作区（全部生成资料归拢 `.docs/`），生成 `SD-00-CONTEXT.md`、`SD-01-REQUIREMENT.md` 模板，初始化 CHANGELOG 与 COMMAND-LOG | 初始动作 |
 | `gen <stage>` | `core/stages/<对应>.md` | 起草该阶段文档，AI 推断一律标 `[待确认]` | 上一阶段已 confirm |
 | `retry <stage>` | `core/stages/<对应>.md` | 按用户反馈澄清，只改本次范围；完成后声明"可以 confirm <stage>" | 处于该阶段起草态 |
 | `confirm <stage>` | `core/engine-rules.md` + 对应阶段规则 | 校验门 → 冻结本阶段 → 生成下游草案 | 无残留 `[待确认]` + 放行声明 |

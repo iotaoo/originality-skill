@@ -23,6 +23,12 @@ def read(path):
         return f.read()
 
 
+def doc_dir(project):
+    """生成资料目录：优先 .docs/，兼容旧布局（项目根）。"""
+    d = os.path.join(project, ".docs")
+    return d if os.path.isdir(d) else project
+
+
 def strip_comments(text):
     return re.sub(r"<!--.*?-->", "", text, flags=re.S)
 
@@ -36,6 +42,7 @@ def main():
         print("用法：python3 validate_docs.py <project_dir> <skill_root>")
         return 2
     project, skill_root = sys.argv[1], sys.argv[2]
+    docs = doc_dir(project)
 
     reg_path = os.path.join(skill_root, "core", "stages", "_registry.json")
     with open(reg_path, encoding="utf-8") as f:
@@ -44,11 +51,11 @@ def main():
 
     # 1. 启用阶段文档齐全
     for s in enabled:
-        if read(os.path.join(project, s["template"])) is None:
+        if read(os.path.join(docs, s["template"])) is None:
             ERRORS.append(f'缺少启用阶段文档：{s["template"]}')
 
     # 2. CHANGELOG 存在且四段式
-    log = read(os.path.join(project, "SD-CHANGELOG.md"))
+    log = read(os.path.join(docs, "SD-CHANGELOG.md"))
     if log is None:
         ERRORS.append("缺少 SD-CHANGELOG.md")
     else:
@@ -57,7 +64,7 @@ def main():
                 ERRORS.append(f"CHANGELOG 行缺少四段式分隔：{line[:40]}")
 
     # 3. CONTEXT 六字段
-    ctx = read(os.path.join(project, "SD-00-CONTEXT.md"))
+    ctx = read(os.path.join(docs, "SD-00-CONTEXT.md"))
     if ctx is None:
         ERRORS.append("缺少 SD-00-CONTEXT.md")
     else:
@@ -76,15 +83,15 @@ def main():
             continue
         if confirmed_order is not None and s["order"] >= confirmed_order:
             continue  # 未到达 confirm 的阶段允许 [待确认]
-        doc = read(os.path.join(project, s["template"]))
+        doc = read(os.path.join(docs, s["template"]))
         if doc and "[待确认]" in strip_comments(doc):
             ERRORS.append(f'{s["template"]} 仍有未消除的 [待确认]（阶段应已确认）')
 
     # 5. PLAN 与 TASK 编号一致、状态合法
-    plan = read(os.path.join(project, "SD-06-PLAN.md")) or ""
-    task = read(os.path.join(project, "SD-07-TASK.md")) or ""
+    plan = read(os.path.join(docs, "SD-06-PLAN.md")) or ""
+    task = read(os.path.join(docs, "SD-07-TASK.md")) or ""
     plan_ids, task_ids_set = task_ids(plan), task_ids(task)
-    archive_dir = os.path.join(project, "archive")
+    archive_dir = os.path.join(docs, "archive")
     all_archived = os.path.isdir(archive_dir) and bool(os.listdir(archive_dir))
     if all_archived and not plan_ids and not task_ids_set:
         pass  # 全部归档：PLAN/TASK 可无任务行
