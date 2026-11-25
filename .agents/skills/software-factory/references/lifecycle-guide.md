@@ -22,7 +22,7 @@
                        |  confirm(门1/2)
                        v
                    [已确认/冻结] --gen下游--> 下一阶段起草
-                       |  (SD-6 confirm 后)
+                       |  (SD-06 confirm 后)
                        v
                    [执行 ⬜] --方案认可--> [🔁] --自检Review(门3/4)--> [✅]
                        |  ⏸ = 已交付不上线
@@ -42,12 +42,12 @@
 
 ## 扩展新阶段（不一次性设计的具体做法）
 
-> 实例：SD-3/4/5/8/9/10 即按本协议从 `enabled:false` 补齐为全量启用，过程中引擎（`SKILL.md` + `engine-rules.md`）与脚本零改动——这就是扩展机制的实证。
+> 实例：SD-03/04/05/08/09/10 即按本协议从 `enabled:false` 补齐为全量启用，过程中引擎（`SKILL.md` + `engine-rules.md`）与脚本零改动——这就是扩展机制的实证。
 
-以新增"SD-3 UI 设计"为例：
-1. 在 `core/stages/` 新建 `s3-ui.md`，按六段协议写：定位（信息架构/页面/组件/视觉规范引用，不写代码）、输入（SD-2）、输出（SD-03-UI.md）、确认门（引用 F<n>、无 `[待确认]`）、状态字段、上下游（SD-2 → SD-4）。
+以新增"SD-03 UI 设计"为例：
+1. 在 `core/stages/` 新建 `s3-ui.md`，按六段协议写：定位（信息架构/页面/组件/视觉规范引用，不写代码）、输入（SD-02）、输出（SD-03-UI.md）、确认门（引用 F<n>、无 `[待确认]`）、状态字段、上下游（SD-02 → SD-04）。
 2. 在 `templates/` 新建 `SD-03-UI.md` 模板。
-3. 在 `_registry.json` 把 SD-3 的 `enabled` 改为 `true`（id/cmd/rule/template 已预留）。
+3. 在 `_registry.json` 把 SD-03 的 `enabled` 改为 `true`（id/cmd/rule/template 已预留）。
 4. 在 `scripts/validate_docs.py` 的启用阶段集合自动包含它（读注册表，无需改脚本）。
 5. 运行自检：`python3 scripts/stage_registry.py <skill_root> list` 确认已启用；`resolve ui` 能路由到规则文件。
 

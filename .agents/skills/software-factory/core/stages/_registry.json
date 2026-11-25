@@ -1,17 +1,17 @@
 {
-  "version": "1.2",
-  "note": "阶段注册表：新增阶段=加规则文件+模板+注册一行；引擎不改。模板/文档编号两位数对齐（SD-00~SD-10）。enabled:false 的阶段为协议样板位，尚不可用。",
+  "version": "1.2.1",
+  "note": "阶段注册表：新增阶段=加规则文件+模板+注册一行；引擎不改。模板/文档编号两位数对齐（SD-00~SD-10）。当前全部阶段已启用；如需裁剪某阶段（流水线自动跳过、resolve 拒绝调用），将 enabled 置 false 即可。",
   "stages": [
-    { "id": "SD-0", "slug": "context", "name": "导航摘要", "cmd": null, "template": "SD-00-CONTEXT.md", "rule": null, "enabled": true, "order": 0 },
-    { "id": "SD-1", "slug": "requirement", "name": "需求分析", "cmd": "requirement", "template": "SD-01-REQUIREMENT.md", "rule": "s1-requirement.md", "enabled": true, "order": 1 },
-    { "id": "SD-2", "slug": "product", "name": "产品设计", "cmd": "product", "template": "SD-02-PRODUCT.md", "rule": "s2-product.md", "enabled": true, "order": 2 },
-    { "id": "SD-3", "slug": "ui", "name": "UI设计", "cmd": "ui", "template": "SD-03-UI.md", "rule": "s3-ui.md", "enabled": true, "order": 3 },
-    { "id": "SD-4", "slug": "tech-select", "name": "技术选型", "cmd": "tech", "template": "SD-04-TECH-SELECT.md", "rule": "s4-tech-select.md", "enabled": true, "order": 4 },
-    { "id": "SD-5", "slug": "architecture", "name": "技术方案", "cmd": "arch", "template": "SD-05-ARCHITECTURE.md", "rule": "s5-architecture.md", "enabled": true, "order": 5 },
-    { "id": "SD-6", "slug": "plan", "name": "开发计划", "cmd": "plan", "template": "SD-06-PLAN.md", "rule": "s6-plan.md", "enabled": true, "order": 6 },
-    { "id": "SD-7", "slug": "execution", "name": "开发执行", "cmd": "execution", "template": "SD-07-TASK.md", "rule": "s7-execution.md", "enabled": true, "order": 7 },
-    { "id": "SD-8", "slug": "test", "name": "测试", "cmd": "test", "template": "SD-08-TEST.md", "rule": "s8-test.md", "enabled": true, "order": 8 },
-    { "id": "SD-9", "slug": "deploy", "name": "部署", "cmd": "deploy", "template": "SD-09-DEPLOY.md", "rule": "s9-deploy.md", "enabled": true, "order": 9 },
+    { "id": "SD-00", "slug": "context", "name": "导航摘要", "cmd": null, "template": "SD-00-CONTEXT.md", "rule": null, "enabled": true, "order": 0 },
+    { "id": "SD-01", "slug": "requirement", "name": "需求分析", "cmd": "requirement", "template": "SD-01-REQUIREMENT.md", "rule": "s1-requirement.md", "enabled": true, "order": 1 },
+    { "id": "SD-02", "slug": "product", "name": "产品设计", "cmd": "product", "template": "SD-02-PRODUCT.md", "rule": "s2-product.md", "enabled": true, "order": 2 },
+    { "id": "SD-03", "slug": "ui", "name": "UI设计", "cmd": "ui", "template": "SD-03-UI.md", "rule": "s3-ui.md", "enabled": true, "order": 3 },
+    { "id": "SD-04", "slug": "tech-select", "name": "技术选型", "cmd": "tech", "template": "SD-04-TECH-SELECT.md", "rule": "s4-tech-select.md", "enabled": true, "order": 4 },
+    { "id": "SD-05", "slug": "architecture", "name": "技术方案", "cmd": "arch", "template": "SD-05-ARCHITECTURE.md", "rule": "s5-architecture.md", "enabled": true, "order": 5 },
+    { "id": "SD-06", "slug": "plan", "name": "开发计划", "cmd": "plan", "template": "SD-06-PLAN.md", "rule": "s6-plan.md", "enabled": true, "order": 6 },
+    { "id": "SD-07", "slug": "execution", "name": "开发执行", "cmd": "execution", "template": "SD-07-TASK.md", "rule": "s7-execution.md", "enabled": true, "order": 7 },
+    { "id": "SD-08", "slug": "test", "name": "测试", "cmd": "test", "template": "SD-08-TEST.md", "rule": "s8-test.md", "enabled": true, "order": 8 },
+    { "id": "SD-09", "slug": "deploy", "name": "部署", "cmd": "deploy", "template": "SD-09-DEPLOY.md", "rule": "s9-deploy.md", "enabled": true, "order": 9 },
     { "id": "SD-10", "slug": "ops", "name": "运维", "cmd": "ops", "template": "SD-10-OPS.md", "rule": "s10-ops.md", "enabled": true, "order": 10 }
   ]
 }

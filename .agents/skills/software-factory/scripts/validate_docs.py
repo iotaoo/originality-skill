@@ -12,6 +12,9 @@ import sys
 WARNINGS = []
 ERRORS = []
 
+VALID_STATES = ("⬜", "🔁", "✅", "⏸")
+ILLEGAL_STATE_MARKS = ("❌", "🚫", "❎", "⭕", "✔", "☑", "✖", "🟢", "🟡", "🔴")
+
 
 def read(path):
     if not os.path.exists(path):
@@ -62,10 +65,20 @@ def main():
             if field not in ctx:
                 ERRORS.append(f"CONTEXT 缺少字段：{field}")
 
-    # 4. REQUIREMENT 不得残留 [待确认]（注释内除外）
-    req = read(os.path.join(project, "SD-01-REQUIREMENT.md"))
-    if req and "[待确认]" in strip_comments(req):
-        ERRORS.append("SD-01-REQUIREMENT 仍有未消除的 [待确认]")
+    # 4. 已确认阶段不得残留 [待确认]（依据 CONTEXT 当前阶段判定；解析不到时保守只查 SD-01）
+    confirmed_order = None
+    if ctx:
+        m = re.search(r"当前阶段：\s*<?\s*SD-(\d{2})", ctx)
+        if m:
+            confirmed_order = int(m.group(1))
+    for s in enabled:
+        if s["order"] < 1:
+            continue
+        if confirmed_order is not None and s["order"] >= confirmed_order:
+            continue  # 未到达 confirm 的阶段允许 [待确认]
+        doc = read(os.path.join(project, s["template"]))
+        if doc and "[待确认]" in strip_comments(doc):
+            ERRORS.append(f'{s["template"]} 仍有未消除的 [待确认]（阶段应已确认）')
 
     # 5. PLAN 与 TASK 编号一致、状态合法
     plan = read(os.path.join(project, "SD-06-PLAN.md")) or ""
@@ -77,10 +90,21 @@ def main():
         pass  # 全部归档：PLAN/TASK 可无任务行
     elif plan_ids != task_ids_set:
         ERRORS.append(f"PLAN/TASK 编号不一致：仅PLAN={sorted(plan_ids-task_ids_set)} 仅TASK={sorted(task_ids_set-plan_ids)}")
+    # 5b. 任务状态合法性：状态行取值必须在合法集合；任务行禁止出现已知非法符号
     for line in task.splitlines():
-        m = re.search(r"\bT\d+\b.*?(⬜|🔁|✅|⏸)", line)
-        if m and m.group(1) not in ("⬜", "🔁", "✅", "⏸"):
-            ERRORS.append(f"任务状态非法：{line[:40]}")
+        stripped = line.strip()
+        m = re.search(r"状态：\s*(\S+)", stripped)
+        if m and m.group(1) not in VALID_STATES:
+            ERRORS.append(f"任务状态非法（状态行应为 ⬜/🔁/✅/⏸）：{stripped[:40]}")
+        if re.search(r"\bT\d+\b", stripped) and any(mark in stripped for mark in ILLEGAL_STATE_MARKS):
+            ERRORS.append(f"任务行使用了非法状态符号：{stripped[:40]}")
+    for line in plan.splitlines():
+        stripped = line.strip()
+        if re.match(r"\|\s*T\d+\s*\|", stripped):
+            if not any(s in stripped for s in VALID_STATES):
+                ERRORS.append(f"PLAN 任务行缺少合法状态（⬜/🔁/✅/⏸）：{stripped[:40]}")
+            if any(mark in stripped for mark in ILLEGAL_STATE_MARKS):
+                ERRORS.append(f"PLAN 任务行使用了非法状态符号：{stripped[:40]}")
 
     # 6. ✅ 任务必须有 Review 双写
     for n in sorted(plan_ids, key=int):

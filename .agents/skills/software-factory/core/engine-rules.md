@@ -21,7 +21,7 @@
 ├── SD-10-OPS.md
 ├── SD-CHANGELOG.md
 ├── source/                 # 只读原始材料
-├── code/                   # SD-7 执行阶段落地的代码（仅此阶段可写）
+├── code/                   # SD-07 执行阶段落地的代码（仅此阶段可写）
 └── archive/<期次>/         # release/archive 生成
 ```
 

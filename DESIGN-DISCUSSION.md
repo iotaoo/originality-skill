@@ -11,9 +11,9 @@
 | 编号 | 决策点 | 你的选择 | 对设计的约束 |
 |---|---|---|---|
 | D1 | Skill 组织边界 | **单一大 Skill** | 一个 `software-factory`，阶段规则全放 `core/stages/`，预留扩展协议 |
-| D2 | 与 req-workflow 关系 | **完全独立新建** | 不依赖 req-workflow，需求阶段(SD-1)从零设计，但继承其"命令/门/状态/文档"范式 |
-| D3 | 首期实现范围 | **最小闭环** | 先做引擎 + SD-1/2/6/7（需求→产品→计划→执行）一条端到端链路 |
-| D4 | 产出物形态 | **Markdown 文档链** | 各阶段产 Markdown；仅 SD-7 执行阶段允许落真实代码 |
+| D2 | 与 req-workflow 关系 | **完全独立新建** | 不依赖 req-workflow，需求阶段(SD-01)从零设计，但继承其"命令/门/状态/文档"范式 |
+| D3 | 首期实现范围 | **最小闭环** | 先做引擎 + SD-01/02/06/07（需求→产品→计划→执行）一条端到端链路 |
+| D4 | 产出物形态 | **Markdown 文档链** | 各阶段产 Markdown；仅 SD-07 执行阶段允许落真实代码 |
 | D5 | 落盘位置 | 默认**项目级** `.agents/skills/software-factory/` | 如要用户级可随时调整 |
 
 ---
@@ -39,7 +39,7 @@
 1. **单入口 + 命令分发**：唯一 `SKILL.md` 暴露面，分发表把意图路由到 `core/` 规则；内部文件非平级 Skill，避免上下文污染。
 2. **命令式阶段流转**：`gen / retry / confirm / T<n> / release / archive / change` + 自然语言等价映射；只有用户显式指令推进阶段。
 3. **确认门（gate）**：每门有前置条件 + 机器可识别放行声明（"可以 confirm X"）；未满足则原地列疑问。
-4. **编号化文档即流水线**：`SD-0~10` 固定编号对应固定层级；下游只写差异并引用上游编号，不复述。
+4. **编号化文档即流水线**：`SD-00~10` 固定编号对应固定层级；下游只写差异并引用上游编号，不复述。
 5. **状态机显式化 + 双写**：阶段态、任务态、版本态独立维护，靠双写与校验脚本保证一致。
 6. **只追加不覆盖**：变更用新编号表达依赖，归档移入 `archive/` 留索引行。
 7. **可审计闭环**：正式文档 → CHANGELOG → CONTEXT 固定回写顺序；校验脚本兜底结构。
@@ -61,7 +61,7 @@ software-factory/                      # 唯一 Skill 入口目录
 │       ├── s6-plan.md
 │       ├── s7-execution.md
 │       └── (s3-ui / s4-tech-select / s5-arch / s8-test / s9-deploy / s10-ops 后续补齐)
-├── templates/                         # 与阶段一一对应的文档模板 SD-0 ~ SD-10 + CHANGELOG
+├── templates/                         # 与阶段一一对应的文档模板 SD-00 ~ SD-10 + CHANGELOG
 ├── scripts/
 │   ├── validate_docs.py               # 结构校验（只校结构，不判语义）
 │   └── stage_registry.py              # ★ 阶段注册/发现，支撑扩展与进度可视化
@@ -97,12 +97,12 @@ software-factory/                      # 唯一 Skill 入口目录
 
 | 阶段 | 规则文件 | 模板 | 命令 | 确认后产出 | 关键状态 |
 |---|---|---|---|---|---|
-| SD-1 需求 | `s1-requirement.md` | `SD-01-REQUIREMENT.md` | `gen/retry/confirm requirement` | 产品草案 | `[待确认]` 清零 |
-| SD-2 产品 | `s2-product.md` | `SD-02-PRODUCT.md` | `gen/retry/confirm product` | 计划草案 | 范围冻结 |
-| SD-6 计划 | `s6-plan.md` | `SD-06-PLAN.md` | `gen/retry/confirm plan` | 任务表 | `T<n>` 编号集合 |
-| SD-7 执行 | `s7-execution.md` | `SD-07-TASK.md` | `T<n>` / `T<n>-T<m>` | 代码 + Review | `⬜/🔁/✅/⏸` |
+| SD-01 需求 | `s1-requirement.md` | `SD-01-REQUIREMENT.md` | `gen/retry/confirm requirement` | 产品草案 | `[待确认]` 清零 |
+| SD-02 产品 | `s2-product.md` | `SD-02-PRODUCT.md` | `gen/retry/confirm product` | 计划草案 | 范围冻结 |
+| SD-06 计划 | `s6-plan.md` | `SD-06-PLAN.md` | `gen/retry/confirm plan` | 任务表 | `T<n>` 编号集合 |
+| SD-07 执行 | `s7-execution.md` | `SD-07-TASK.md` | `T<n>` / `T<n>-T<m>` | 代码 + Review | `⬜/🔁/✅/⏸` |
 
-后续阶段（SD-3 UI、SD-4 技术选型、SD-5 架构、SD-8 测试、SD-9 部署、SD-10 运维）**按同一六段协议逐个补齐**，不一次性设计——这正是"不允许一次性设计"的落地方式：先把协议和 4 个样板做扎实，后续是机械复制 + 微调。
+后续阶段（SD-03 UI、SD-04 技术选型、SD-05 架构、SD-08 测试、SD-09 部署、SD-10 运维）**按同一六段协议逐个补齐**，不一次性设计——这正是"不允许一次性设计"的落地方式：先把协议和 4 个样板做扎实，后续是机械复制 + 微调。
 
 ---
 
@@ -112,26 +112,26 @@ software-factory/                      # 唯一 Skill 入口目录
 
 ```
 用户一句话需求
-  │ create project <name>      → 建工作区，生成 SD-0 CONTEXT / SD-1 模板
+  │ create project <name>      → 建工作区，生成 SD-00 CONTEXT / SD-01 模板
   ▼
-SD-1 需求：gen requirement（起草，AI 推断标 [待确认]）
+SD-01 需求：gen requirement（起草，AI 推断标 [待确认]）
           → retry requirement（多轮磨合，用户纠偏）
           → 声明"可以 confirm requirement" → confirm requirement
-  ▼  确认门放行，冻结需求，产出 SD-2 草案
-SD-2 产品：gen/retry/confirm product → 功能清单、验收标准、范围冻结
+  ▼  确认门放行，冻结需求，产出 SD-02 草案
+SD-02 产品：gen/retry/confirm product → 功能清单、验收标准、范围冻结
   ▼
-SD-6 计划：gen/retry/confirm plan → 里程碑、任务拆分 T<n>、验收标准
+SD-06 计划：gen/retry/confirm plan → 里程碑、任务拆分 T<n>、验收标准
   ▼
-SD-7 执行：T1 → T2 ... 逐任务落地代码（D4：唯一允许写代码的阶段）
+SD-07 执行：T1 → T2 ... 逐任务落地代码（D4：唯一允许写代码的阶段）
           每任务：先出方案→用户认可→实现→自检→Review 双写→回写 ✅
   ▼
 release <version>  → 版本定论，生成版本快照
 archive <期次>     → 归档冻结，主文档留索引行
   ▼
-产出物：一套可运行代码 + SD-0~N 文档链 + CHANGELOG + 归档基线
+产出物：一套可运行代码 + SD-00~N 文档链 + CHANGELOG + 归档基线
 ```
 
-**软件 = 代码 + 决策记录**。文档链保证"为什么这么做"可追溯，代码是 Stage 7 的执行结果。进度可视化由 `stage_registry.py` + `validate_docs.py` 保证：SD-6 的 `T<n>` 集合 = SD-7 的 `T<n>` 集合，看 PLAN 表即知"哪些计划生成了任务、完成到哪"。
+**软件 = 代码 + 决策记录**。文档链保证"为什么这么做"可追溯，代码是 Stage 7 的执行结果。进度可视化由 `stage_registry.py` + `validate_docs.py` 保证：SD-06 的 `T<n>` 集合 = SD-07 的 `T<n>` 集合，看 PLAN 表即知"哪些计划生成了任务、完成到哪"。
 
 ---
 
@@ -171,13 +171,13 @@ archive <期次>     → 归档冻结，主文档留索引行
 | **阶段裁剪** | `disable stage <name>` 从注册表停用阶段，流水线自动跳过 | 低 |
 | **规范升级** | Skill 升版时走"存量对齐"：只补结构不改语义，无法确定标 `待补` 并询问 | 低 |
 
-**不可一次性设计的保证**：首期只交付引擎 + 4 个样板阶段 + 变更/归档机制；SD-3/4/5/8/9/10 作为"协议样板位"留空注册，待首批验证后再按同一协议补齐。每一批结束都与用户确认，避免一次性大爆炸。
+**不可一次性设计的保证**：首期只交付引擎 + 4 个样板阶段 + 变更/归档机制；SD-03/04/05/08/09/10 作为"协议样板位"留空注册，待首批验证后再按同一协议补齐。每一批结束都与用户确认，避免一次性大爆炸。
 
 ---
 
 ## 9. 可持续维护的文件说明（诉求 7）
 
-- **唯一事实来源**：SD-1~10 是事实源，CONTEXT 只做导航摘要、不复述。
+- **唯一事实来源**：SD-01~10 是事实源，CONTEXT 只做导航摘要、不复述。
 - **规则单一来源**：`SKILL.md` + `core/` 是规则源；本文、`FRAMEWORK.md`、`README.md` 是说明/产物，同步但不作为规则。
 - **阶段协议即契约**：`references/lifecycle-guide.md` 固化"六段协议 + 状态机图 + 扩展指南"，新阶段贡献者照此实现。
 - **校验兜底**：`validate_docs.py` 只校结构（文档齐全 / `[待确认]` 清空 / 编号集合一致 / 状态双写一致 / CHANGELOG 格式），不替代业务判断。
@@ -191,7 +191,7 @@ archive <期次>     → 归档冻结，主文档留索引行
 |---|---|---|
 | 0 | 设计定稿（本文） | ✅ 完成 |
 | 1 | Skill 骨架 + 引擎 + stage_registry + validate_docs | ✅ 完成 |
-| 2 | SD-1/2/6/7 阶段规则 + 模板 + CHANGELOG/CONTEXT | ✅ 完成 |
+| 2 | SD-01/02/06/07 阶段规则 + 模板 + CHANGELOG/CONTEXT | ✅ 完成 |
 | 3 | 变更/归档/续期规则 + 校验脚本完善 | ✅ 完成 |
-| 4 | 按六段协议补齐 SD-3/4/5/8/9/10，注册表全量启用（验证扩展机制：引擎零改动） | ✅ 完成 |
+| 4 | 按六段协议补齐 SD-03/04/05/08/09/10，注册表全量启用（验证扩展机制：引擎零改动） | ✅ 完成 |
 | 5 | 真实项目试跑 + 按反馈迭代 + 打包 | ⬜ 待确认 |
