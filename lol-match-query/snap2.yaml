@@ -1,0 +1,151 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - heading "峡谷战绩" [level=1] [ref=e6]
+      - combobox "选择大区" [ref=e7]:
+        - option "艾欧尼亚" [selected]
+        - option "德玛西亚"
+        - option "峡谷之巅"
+        - option "祖安"
+        - option "皮尔特沃夫"
+      - generic [ref=e8]:
+        - textbox "召唤师名称" [active] [ref=e9]:
+          - /placeholder: 输入召唤师名称，回车查询战绩…
+          - text: 暗影猎手
+        - button "查询" [ref=e10] [cursor=pointer]
+      - navigation "视图切换" [ref=e11]:
+        - button "排行榜" [ref=e12] [cursor=pointer]
+        - button "战绩" [ref=e13] [cursor=pointer]
+  - generic [ref=e208]:
+    - generic [ref=e209]:
+      - generic [ref=e210]: 暗
+      - generic [ref=e211]:
+        - paragraph [ref=e212]: 暗影猎手
+        - paragraph [ref=e213]: 艾欧尼亚 · 等级 270
+        - generic [ref=e214]:
+          - generic [ref=e215]: 钻石
+          - generic [ref=e216]: 2765 LP
+      - generic [ref=e217]:
+        - paragraph [ref=e218]: 总胜率
+        - paragraph [ref=e219]: 57%
+      - generic [ref=e220]:
+        - paragraph [ref=e221]: 常用英雄
+        - generic [ref=e222]:
+          - generic [ref=e223]: 伊泽瑞尔
+          - generic [ref=e224]: 凯南
+          - generic [ref=e225]: 妖姬
+    - generic [ref=e226]:
+      - heading "最近对局" [level=3] [ref=e227]
+      - generic [ref=e228]: 第 10 / 40 局
+    - generic [ref=e233]:
+      - button "妖姬 极地大乱斗 10/4/7(4.25) 参团 54% 失败 3 小时前 ▾" [ref=e235] [cursor=pointer]:
+        - generic [ref=e237]: 妖姬
+        - generic [ref=e238]: 极地大乱斗
+        - generic [ref=e239]:
+          - text: 10/4/7
+          - generic [ref=e240]: (4.25)
+        - generic [ref=e241]: 参团 54%
+        - generic [ref=e242]:
+          - generic [ref=e243]: 失败
+          - generic [ref=e244]: 3 小时前
+          - generic [ref=e245]: ▾
+      - button "凯南 极地大乱斗 2/8/18(2.50) 参团 81% 胜利 6 小时前 ▾" [ref=e247] [cursor=pointer]:
+        - generic [ref=e249]: 凯南
+        - generic [ref=e250]: 极地大乱斗
+        - generic [ref=e251]:
+          - text: 2/8/18
+          - generic [ref=e252]: (2.50)
+        - generic [ref=e253]: 参团 81%
+        - generic [ref=e254]:
+          - generic [ref=e255]: 胜利
+          - generic [ref=e256]: 6 小时前
+          - generic [ref=e257]: ▾
+      - button "伊泽瑞尔 召唤师峡谷 · 匹配 6/3/12(6.00) 参团 84% 胜利 8 小时前 ▾" [ref=e259] [cursor=pointer]:
+        - generic [ref=e261]: 伊泽瑞尔
+        - generic [ref=e262]: 召唤师峡谷 · 匹配
+        - generic [ref=e263]:
+          - text: 6/3/12
+          - generic [ref=e264]: (6.00)
+        - generic [ref=e265]: 参团 84%
+        - generic [ref=e266]:
+          - generic [ref=e267]: 胜利
+          - generic [ref=e268]: 8 小时前
+          - generic [ref=e269]: ▾
+      - button "凯南 召唤师峡谷 · 排位 1/2/11(6.00) 参团 94% 失败 15 小时前 ▾" [ref=e271] [cursor=pointer]:
+        - generic [ref=e273]: 凯南
+        - generic [ref=e274]: 召唤师峡谷 · 排位
+        - generic [ref=e275]:
+          - text: 1/2/11
+          - generic [ref=e276]: (6.00)
+        - generic [ref=e277]: 参团 94%
+        - generic [ref=e278]:
+          - generic [ref=e279]: 失败
+          - generic [ref=e280]: 15 小时前
+          - generic [ref=e281]: ▾
+      - button "伊泽瑞尔 召唤师峡谷 · 排位 12/7/1(1.86) 参团 55% 失败 17 小时前 ▾" [ref=e283] [cursor=pointer]:
+        - generic [ref=e285]: 伊泽瑞尔
+        - generic [ref=e286]: 召唤师峡谷 · 排位
+        - generic [ref=e287]:
+          - text: 12/7/1
+          - generic [ref=e288]: (1.86)
+        - generic [ref=e289]: 参团 55%
+        - generic [ref=e290]:
+          - generic [ref=e291]: 失败
+          - generic [ref=e292]: 17 小时前
+          - generic [ref=e293]: ▾
+      - button "凯南 召唤师峡谷 · 匹配 2/10/6(0.80) 参团 74% 失败 21 小时前 ▾" [ref=e295] [cursor=pointer]:
+        - generic [ref=e297]: 凯南
+        - generic [ref=e298]: 召唤师峡谷 · 匹配
+        - generic [ref=e299]:
+          - text: 2/10/6
+          - generic [ref=e300]: (0.80)
+        - generic [ref=e301]: 参团 74%
+        - generic [ref=e302]:
+          - generic [ref=e303]: 失败
+          - generic [ref=e304]: 21 小时前
+          - generic [ref=e305]: ▾
+      - button "伊泽瑞尔 极地大乱斗 8/11/18(2.36) 参团 49% 胜利 1 天前 ▾" [ref=e307] [cursor=pointer]:
+        - generic [ref=e309]: 伊泽瑞尔
+        - generic [ref=e310]: 极地大乱斗
+        - generic [ref=e311]:
+          - text: 8/11/18
+          - generic [ref=e312]: (2.36)
+        - generic [ref=e313]: 参团 49%
+        - generic [ref=e314]:
+          - generic [ref=e315]: 胜利
+          - generic [ref=e316]: 1 天前
+          - generic [ref=e317]: ▾
+      - button "凯南 召唤师峡谷 · 排位 14/5/16(6.00) 参团 58% 失败 1 天前 ▾" [ref=e319] [cursor=pointer]:
+        - generic [ref=e321]: 凯南
+        - generic [ref=e322]: 召唤师峡谷 · 排位
+        - generic [ref=e323]:
+          - text: 14/5/16
+          - generic [ref=e324]: (6.00)
+        - generic [ref=e325]: 参团 58%
+        - generic [ref=e326]:
+          - generic [ref=e327]: 失败
+          - generic [ref=e328]: 1 天前
+          - generic [ref=e329]: ▾
+      - button "妖姬 召唤师峡谷 · 排位 13/0/12(25.0) 参团 85% 失败 1 天前 ▾" [ref=e331] [cursor=pointer]:
+        - generic [ref=e333]: 妖姬
+        - generic [ref=e334]: 召唤师峡谷 · 排位
+        - generic [ref=e335]:
+          - text: 13/0/12
+          - generic [ref=e336]: (25.0)
+        - generic [ref=e337]: 参团 85%
+        - generic [ref=e338]:
+          - generic [ref=e339]: 失败
+          - generic [ref=e340]: 1 天前
+          - generic [ref=e341]: ▾
+      - button "妖姬 召唤师峡谷 · 排位 13/7/0(1.86) 参团 83% 胜利 1 天前 ▾" [ref=e343] [cursor=pointer]:
+        - generic [ref=e345]: 妖姬
+        - generic [ref=e346]: 召唤师峡谷 · 排位
+        - generic [ref=e347]:
+          - text: 13/7/0
+          - generic [ref=e348]: (1.86)
+        - generic [ref=e349]: 参团 83%
+        - generic [ref=e350]:
+          - generic [ref=e351]: 胜利
+          - generic [ref=e352]: 1 天前
+          - generic [ref=e353]: ▾
+    - button "加载更多（第 2/4 页）" [ref=e355] [cursor=pointer]
