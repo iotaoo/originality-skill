@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""校验项目文档结构一致性（只校结构，不判断业务语义）。
+
+用法：python3 validate_docs.py <project_dir> <skill_root>
+退出码：0=PASS 1=WARN 2=FAIL
+"""
+import json
+import os
+import re
+import sys
+
+WARNINGS = []
+ERRORS = []
+
+
+def read(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def strip_comments(text):
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)
+
+
+def task_ids(text):
+    return set(re.findall(r"\bT(\d+)\b", text or ""))
+
+
+def main():
+    if len(sys.argv) < 3:
+        print("用法：python3 validate_docs.py <project_dir> <skill_root>")
+        return 2
+    project, skill_root = sys.argv[1], sys.argv[2]
+
+    reg_path = os.path.join(skill_root, "core", "stages", "_registry.json")
+    with open(reg_path, encoding="utf-8") as f:
+        reg = json.load(f)
+    enabled = [s for s in reg["stages"] if s["enabled"]]
+
+    # 1. 启用阶段文档齐全
+    for s in enabled:
+        if read(os.path.join(project, s["template"])) is None:
+            ERRORS.append(f'缺少启用阶段文档：{s["template"]}')
+
+    # 2. CHANGELOG 存在且四段式
+    log = read(os.path.join(project, "SD-CHANGELOG.md"))
+    if log is None:
+        ERRORS.append("缺少 SD-CHANGELOG.md")
+    else:
+        for line in log.splitlines():
+            if re.match(r"^[-*]\s", line) and "｜" in line and "：" not in line:
+                ERRORS.append(f"CHANGELOG 行缺少四段式分隔：{line[:40]}")
+
+    # 3. CONTEXT 六字段
+    ctx = read(os.path.join(project, "SD-00-CONTEXT.md"))
+    if ctx is None:
+        ERRORS.append("缺少 SD-00-CONTEXT.md")
+    else:
+        for field in ["最后核对时间", "本次工作模式", "当前阶段", "当前任务", "整体状态", "下一步"]:
+            if field not in ctx:
+                ERRORS.append(f"CONTEXT 缺少字段：{field}")
+
+    # 4. REQUIREMENT 不得残留 [待确认]（注释内除外）
+    req = read(os.path.join(project, "SD-01-REQUIREMENT.md"))
+    if req and "[待确认]" in strip_comments(req):
+        ERRORS.append("SD-01-REQUIREMENT 仍有未消除的 [待确认]")
+
+    # 5. PLAN 与 TASK 编号一致、状态合法
+    plan = read(os.path.join(project, "SD-06-PLAN.md")) or ""
+    task = read(os.path.join(project, "SD-07-TASK.md")) or ""
+    plan_ids, task_ids_set = task_ids(plan), task_ids(task)
+    archive_dir = os.path.join(project, "archive")
+    all_archived = os.path.isdir(archive_dir) and bool(os.listdir(archive_dir))
+    if all_archived and not plan_ids and not task_ids_set:
+        pass  # 全部归档：PLAN/TASK 可无任务行
+    elif plan_ids != task_ids_set:
+        ERRORS.append(f"PLAN/TASK 编号不一致：仅PLAN={sorted(plan_ids-task_ids_set)} 仅TASK={sorted(task_ids_set-plan_ids)}")
+    for line in task.splitlines():
+        m = re.search(r"\bT\d+\b.*?(⬜|🔁|✅|⏸)", line)
+        if m and m.group(1) not in ("⬜", "🔁", "✅", "⏸"):
+            ERRORS.append(f"任务状态非法：{line[:40]}")
+
+    # 6. ✅ 任务必须有 Review 双写
+    for n in sorted(plan_ids, key=int):
+        if re.search(rf"\bT{n}\b[^\n]*✅", plan):
+            if not re.search(rf"T{n}[^\n]*✅\s*Review", plan):
+                WARNINGS.append(f"PLAN 缺少 T{n} ✅ Review 记录行")
+            if not re.search(rf"T{n}.*?(Review 记录)", task, flags=re.S):
+                WARNINGS.append(f"TASK 缺少 T{n} Review 记录小节")
+
+    for w in WARNINGS:
+        print(f"WARN: {w}")
+    for e in ERRORS:
+        print(f"FAIL: {e}")
+    if ERRORS:
+        print(f"结果：FAIL（{len(ERRORS)} 错误，{len(WARNINGS)} 警告）")
+        return 2
+    if WARNINGS:
+        print(f"结果：WARN（{len(WARNINGS)} 警告）")
+        return 1
+    print("结果：PASS")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

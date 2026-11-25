@@ -97,10 +97,10 @@ software-factory/                      # 唯一 Skill 入口目录
 
 | 阶段 | 规则文件 | 模板 | 命令 | 确认后产出 | 关键状态 |
 |---|---|---|---|---|---|
-| SD-1 需求 | `s1-requirement.md` | `SD-1-REQUIREMENT.md` | `gen/retry/confirm requirement` | 产品草案 | `[待确认]` 清零 |
-| SD-2 产品 | `s2-product.md` | `SD-2-PRODUCT.md` | `gen/retry/confirm product` | 计划草案 | 范围冻结 |
-| SD-6 计划 | `s6-plan.md` | `SD-6-PLAN.md` | `gen/retry/confirm plan` | 任务表 | `T<n>` 编号集合 |
-| SD-7 执行 | `s7-execution.md` | `SD-7-TASK.md` | `T<n>` / `T<n>-T<m>` | 代码 + Review | `⬜/🔁/✅/⏸` |
+| SD-1 需求 | `s1-requirement.md` | `SD-01-REQUIREMENT.md` | `gen/retry/confirm requirement` | 产品草案 | `[待确认]` 清零 |
+| SD-2 产品 | `s2-product.md` | `SD-02-PRODUCT.md` | `gen/retry/confirm product` | 计划草案 | 范围冻结 |
+| SD-6 计划 | `s6-plan.md` | `SD-06-PLAN.md` | `gen/retry/confirm plan` | 任务表 | `T<n>` 编号集合 |
+| SD-7 执行 | `s7-execution.md` | `SD-07-TASK.md` | `T<n>` / `T<n>-T<m>` | 代码 + Review | `⬜/🔁/✅/⏸` |
 
 后续阶段（SD-3 UI、SD-4 技术选型、SD-5 架构、SD-8 测试、SD-9 部署、SD-10 运维）**按同一六段协议逐个补齐**，不一次性设计——这正是"不允许一次性设计"的落地方式：先把协议和 4 个样板做扎实，后续是机械复制 + 微调。
 
