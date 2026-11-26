@@ -28,3 +28,4 @@
 - [2026-11-26] 确认：SD-06 开发计划冻结（MS1~MS3、T1~T9，阶段态=已确认；SD-07 双写草案同步就绪，T1~T9 ⬜ 解锁）｜原因：confirm plan｜影响范围：SD-06、SD-07｜关联：confirm plan
 - [2026-11-26] 完成：T1 工程脚手架与场景引擎（M1）——code/ 下 Vite+React18+TS 工程、three/jotai 依赖、SceneEngine 单例（Renderer/清晨光照/阴影/RAF/resize）、README；dev/tsc/浏览器实测通过，Review 双写 ✅｜原因：T1 执行｜影响范围：code/、SD-06、SD-07｜关联：T1
 - [2026-11-26] 完成：T2 mock 配置模块（M9/A1）——src/config/parkConfig.ts 类型定义 + B01~B10 楼宇（坐标/尺寸/2~3 企业/kWh 日）、园区指标、4 告警模板、8 点巡航路径（y=120）、loadParkConfig；tsc+浏览器实测通过，Review 双写 ✅｜原因：T2 执行｜影响范围：code/src/config/、SD-06、SD-07｜关联：T2
+- [2026-11-26] 完成：T3 园区程序化建模（M2/F1）——草坪/环路/中轴道/湖+喷泉/成片树木、10 栋楼（窗格贴图，buildingId 供拾取）、6 车 10 人由 PathMover 独立模块驱动；SceneEngine 增设 setUpdaters 与低角度鸟瞰；视觉对标三档通过、FPS 30/30/30，Review 双写 ✅｜原因：T3 执行｜影响范围：code/src/scene/、src/App.tsx、SD-06、SD-07｜关联：T3

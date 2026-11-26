@@ -34,14 +34,20 @@
   - 日期：2026-11-26
 
 ## T3 园区程序化建模（M2）
-- 状态：⬜
+- 状态：✅
 - 方案：src/scene/builders/ 按元素分组（地面/楼宇/道路/绿化/水景/车辆行人）；运动行为封装 src/scene/motion/ 独立模块，模块头注释 `// 模块名：作用`。
 - 步骤：
-  1. 地面/草坪/道路/树木/景观湖喷泉程序化搭建
-  2. 按 mock 配置生成 10 栋楼宇（玻璃幕墙/浅灰石材材质）
-  3. 车辆行人简化路径移动（运动模块驱动）
-- 涉及文件：code/src/scene/builders/、code/src/scene/motion/
-- Review 记录：（待执行）
+  1. 地面/草坪/环形道路+中轴大道/树木（InstancedMesh 双色树冠）/景观湖+喷泉脉冲 程序化搭建。✅
+  2. 按 parkConfig 生成 10 栋楼宇（canvas 程序化窗格贴图，玻璃幕墙/浅灰石材；mesh.userData.buildingId 供 T4 拾取）。✅
+  3. 车辆（6 台沿环路正反向）/行人（10 人沿环湖步道）简化路径移动，PathMover 独立模块驱动；SceneEngine 增加 setUpdaters 逐帧挂钩，buildPark 幂等（StrictMode 不重建）。✅
+- 涉及文件：code/src/scene/builders/{ground.ts,buildings.ts,actors.ts,index.ts}、code/src/scene/motion/pathMotion.ts、code/src/scene/SceneEngine.ts、code/src/App.tsx
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：`npx tsc`（strict）无错（期间修正 pathMotion 导入路径）。✅
+  - 自测项 2：截图视觉对标 ref-park-aerial.png —— 元素齐全（草坪/环路/中轴道/湖/喷泉/树/10 栋楼/车辆/行人）、构图（低角度鸟瞰+天空上缘、环湖围绕）、光照氛围（清晨暖光、浅蓝天空）三档通过。✅
+  - 自测项 3：浏览器实测 buildingMeshCount=10（B01~B10 连续且带 buildingId）、carCount=6/personCount=10、carMoved/personMoved=true、parkBuilt 幂等生效。✅
+  - 自测项 4：FPS 三次 2s 采样 30/30/30 ≥30fps 验收线。✅
+  - 自测发现并修复 4 项：① 立面贴图与材质 color 二次相乘导致楼体过暗 → 贴图提亮 + color 白；② 双色树冠 InstancedMesh 未赋值实例矩阵集中原点 → 拆成精确容量两组；③ 首测 FPS 25 → 像素比封顶 1.5、阴影贴图 1024、车辆行人不投影，复测 30；④ 相机过高构图不像参考图 → 调为 (100,78,178) 低角度鸟瞰。
+  - 日期：2026-11-26
 
 ## T4 自由交互与相机飞行（M3）
 - 状态：⬜

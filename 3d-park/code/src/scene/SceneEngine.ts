@@ -6,6 +6,9 @@ const SUN_COLOR = 0xffe8c0
 const AMBIENT_COLOR = 0xbfd6e8
 const SKY_COLOR = 0xbcd8ec
 
+/** 逐帧更新器：建模/运动模块注册的每帧回调（delta 秒） */
+export type FrameUpdater = (delta: number) => void
+
 class SceneEngine {
   private static instance: SceneEngine | null = null
 
@@ -15,6 +18,7 @@ class SceneEngine {
   private clock = new THREE.Clock()
   private animationId = 0
   private container: HTMLElement | null = null
+  private frameUpdaters: FrameUpdater[] = []
   private resizeHandler = () => this.onResize()
 
   private constructor() {}
@@ -37,7 +41,8 @@ class SceneEngine {
     }
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    // 性能措施：像素比封顶 1.5（中端设备 ≥30fps）
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
     this.renderer.setSize(container.clientWidth, container.clientHeight)
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
@@ -49,14 +54,15 @@ class SceneEngine {
     this.scene.fog = new THREE.Fog(SKY_COLOR, 260, 620)
 
     // 相机：总览态初始位，高空俯瞰园区中心（SD-03 P1 总览视角基准）
+    // 相机：鸟瞰偏低角度（对标 ref-park-aerial.png 构图，天空占上缘）
     this.camera = new THREE.PerspectiveCamera(
-      50,
+      45,
       container.clientWidth / container.clientHeight,
       0.1,
       1000,
     )
-    this.camera.position.set(90, 110, 150)
-    this.camera.lookAt(0, 0, 0)
+    this.camera.position.set(100, 78, 178)
+    this.camera.lookAt(0, 8, 0)
 
     this.setupLights()
 
@@ -69,7 +75,7 @@ class SceneEngine {
     const sun = new THREE.DirectionalLight(SUN_COLOR, 2.2)
     sun.position.set(120, 160, 80)
     sun.castShadow = true
-    sun.shadow.mapSize.set(2048, 2048)
+    sun.shadow.mapSize.set(1024, 1024)
     sun.shadow.camera.left = -160
     sun.shadow.camera.right = 160
     sun.shadow.camera.top = 160
@@ -87,8 +93,9 @@ class SceneEngine {
     const tick = () => {
       this.animationId = requestAnimationFrame(tick)
       const delta = this.clock.getDelta()
-      // TODO(T3/T4/T8): 各模块在此挂载逐帧更新（运动/补间/巡航）
-      void delta
+      for (const updater of this.frameUpdaters) {
+        updater(delta)
+      }
       this.renderer.render(this.scene, this.camera)
     }
     this.animationId = requestAnimationFrame(tick)
@@ -112,6 +119,11 @@ class SceneEngine {
 
   getRenderer(): THREE.WebGLRenderer {
     return this.renderer
+  }
+
+  /** 整体替换逐帧更新器（每次 buildPark 后调用，避免 StrictMode/HMR 重复累积） */
+  setUpdaters(updaters: FrameUpdater[]): void {
+    this.frameUpdaters = updaters
   }
 
   /** 停止渲染循环并摘除画布（App 卸载时调用）。

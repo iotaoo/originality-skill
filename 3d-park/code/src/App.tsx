@@ -1,6 +1,7 @@
-// App：应用根组件，挂载全屏 3D 画布容器并接管场景引擎生命周期
+// App：应用根组件，挂载全屏 3D 画布容器、组装园区并接管场景引擎生命周期
 import { useEffect, useRef } from 'react'
 import SceneEngine from './scene/SceneEngine'
+import { buildPark } from './scene/builders'
 
 export default function App() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -9,6 +10,11 @@ export default function App() {
     const engine = SceneEngine.getInstance()
     if (containerRef.current) {
       engine.init(containerRef.current)
+      // 首次构建返回逐帧更新器；StrictMode 重复 init 时场景已构建（幂等），保留引擎已有更新器
+      const updaters = buildPark(engine.getScene())
+      if (updaters.length) {
+        engine.setUpdaters(updaters)
+      }
     }
     return () => {
       engine.dispose()
