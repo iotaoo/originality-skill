@@ -107,19 +107,29 @@
   - 日期：2026-11-26
 
 ## T8 漫游巡航（M7/M3）
-- 状态：⬜
+- 状态：✅
 - 方案：按巡航路径点（8 点环绕外圈高空）做相机路径动画，控制栏一键进入/退出。
 - 步骤：
-  1. 路径插值与镜头朝向
-  2. 漫游按钮接入
-- 涉及文件：code/src/scene/cruise/、code/src/hud/ControlBar.tsx
-- Review 记录：（待执行）
+  1. cruise.ts：CatmullRomCurve3 闭环插值 parkConfig.cruisePath（y=120 外圈）、匀速环绕、lookAt 园区中心、最近路径点起步避免跳变；stop 经 CameraFlyController 补间回总览。✅
+  2. SceneEngine 渲染循环加巡航分支（巡航→飞行→阻尼）；暴露 startCruise/stopCruise/isTouring（A3）。✅
+  3. ControlBar 增"漫游/退出漫游"胶囊按钮（touringAtom）。✅
+- 涉及文件：code/src/scene/cruise/cruise.ts、code/src/scene/SceneEngine.ts、code/src/hud/ControlBar.tsx、code/src/index.css
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：巡航实测相机 y=120、半径≈94.2 连续环绕，(49.8,120,80) → 3s 后 (80.8,120,48.5)；touring 标志与按钮文案切换正确。✅
+  - 自测项 2：一键退出 → 1s 补间回总览 (100,78,178)，巡航中 FPS 30/30。✅
+  - 自测发现并修复：控制栏新增按钮后"漫游"文字被挤压成竖排（56×58）→ CSS `white-space: nowrap; flex: 0 0 auto`，复测 70×38 正常。
+  - 日期：2026-11-26
 
 ## T9 状态互斥与整体联调（L4/A5）
-- 状态：⬜
-- 方案：jotai atoms 承载 SceneState/touring，进入新状态先退出旧状态；全局视觉与性能调优。
+- 状态：✅
+- 方案：sceneMachine 纯函数（快照+事件 → 动作集）+ 执行器统一编排 A2 事件与 A3 指令；jotai atoms 承载 SceneState/touring。
 - 步骤：
-  1. 状态机互斥逻辑
-  2. 全流程演示走查与性能调优
-- 涉及文件：code/src/state/、code/src/App.tsx
-- Review 记录：（待执行）
+  1. sceneMachine.ts：transition 纯函数实现 SD-03 交互流程 6（building-click/blank-click/alarm-trigger/cruise-toggle 四类事件的互斥动作集），applyActions 统一执行引擎指令+原子写入；引擎移除内部分散接线（A2→状态决策→A3 单点收口）。✅
+  2. HudLayer/ControlBar 改造为走状态机；巡航定性为叠加镜头模式（进入时收回聚焦面板、告警保留，退出回进入前状态）。✅
+  3. 全流程 8 步走查 + 性能复测。✅
+- 涉及文件：code/src/state/sceneMachine.ts、code/src/hud/{HudLayer.tsx,ControlBar.tsx}、code/src/scene/SceneEngine.ts、code/src/state/atoms.ts
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：8 步全流程走查通过——① 总览（2 面板关/计数 0）② 巡航（按钮"退出漫游"、engineTouring=true）③ 巡航中点 B01 → 巡航退出+聚焦面板开+相机 (0,60,44) ④ 聚焦态触发告警 → 信息面板收、告警面板开、计数 1 ⑤ 告警态点 B05 → 告警收回+聚焦面板开、计数 0 ⑥ 点空白 → 回总览 (100,78,178) ⑦ 告警态点空白 → 告警保持 ⑧ 处理完毕 → 面板关/计数 0/红环 0。✅
+  - 自测项 2：FPS 三次 2s 采样 30/30/30（巡航中 30/30）；`npx tsc` 无错。✅
+  - 说明：单次长脚本内曾采得 14fps，系浏览器对长 evaluate 节流所致；独立采样复测稳定 30fps，非性能缺陷。
+  - 日期：2026-11-26

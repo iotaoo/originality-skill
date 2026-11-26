@@ -122,6 +122,8 @@ body,
   color: var(--hud-text);
   background: rgba(255, 255, 255, 0.7);
   cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;

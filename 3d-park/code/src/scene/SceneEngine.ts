@@ -4,7 +4,7 @@ import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js
 import { createOrbitControls } from './controls/orbit'
 import { CameraFlyController } from './controls/cameraFly'
 import { setupPicking } from './controls/picking'
-import { on, type SceneEventType } from './events/eventBus'
+import { CruiseController } from './cruise/cruise'
 
 /** 清晨光照基调：暖色平行光 + 冷调环境光（SD-05 M1） */
 const SUN_COLOR = 0xffe8c0
@@ -27,7 +27,7 @@ class SceneEngine {
   private controls: OrbitControls | null = null
   private fly: CameraFlyController | null = null
   private teardownPicking: (() => void) | null = null
-  private eventUnsubscribers: Array<() => void> = []
+  private cruise: CruiseController | null = null
   private resizeHandler = () => this.onResize()
 
   private constructor() {}
@@ -105,8 +105,10 @@ class SceneEngine {
       for (const updater of this.frameUpdaters) {
         updater(delta)
       }
-      // 交互层逐帧推进：飞行补间优先，空闲时处理 OrbitControls 阻尼
-      if (this.fly?.isFlying) {
+      // 交互层逐帧推进：巡航优先 → 飞行补间 → OrbitControls 阻尼
+      if (this.cruise?.isTouring) {
+        this.cruise.update(delta)
+      } else if (this.fly?.isFlying) {
         this.fly.update(delta)
       } else {
         this.controls?.update()
@@ -146,35 +148,20 @@ class SceneEngine {
     this.frameUpdaters.push(updater)
   }
 
-  /** 挂载交互层：自由交互控件 + 相机飞行 + 楼宇点击拾取（buildPark 之后调用，需楼宇组）。
-   *  事件接线（A2→A3）：点击楼宇 → flyToBuilding 聚焦；点击空白 → flyToOverview 回总览。 */
+  /** 挂载交互层：自由交互控件 + 相机飞行 + 楼宇点击拾取 + 巡航控制器（buildPark 之后调用，需楼宇组）。
+   *  事件编排（A2→状态决策→A3）自 T9 起由 src/state/sceneMachine.ts 统一负责，引擎只暴露指令。 */
   setupInteraction(_container: HTMLElement, buildingsGroup: THREE.Object3D): void {
     if (!this.controls) {
       this.controls = createOrbitControls(this.camera, this.renderer.domElement)
       this.fly = new CameraFlyController(this.camera, this.controls)
+      this.cruise = new CruiseController(this.camera, this.controls, this.fly)
     }
     if (!this.teardownPicking) {
       this.teardownPicking = setupPicking(this.renderer.domElement, this.camera, buildingsGroup)
     }
-    if (this.eventUnsubscribers.length === 0) {
-      const wire = (type: SceneEventType, action: (payload?: unknown) => void) => {
-        this.eventUnsubscribers.push(
-          on(type, (payload) => {
-            if (!this.fly?.isFlying) {
-              action(payload)
-            }
-          }),
-        )
-      }
-      wire('building-click', (payload) => {
-        const { buildingId } = payload as { buildingId: string }
-        this.flyToBuilding(buildingId)
-      })
-      wire('scene-click-blank', () => this.flyToOverview())
-    }
   }
 
-  /** 相机飞行至楼宇（A3，供 T5/T8/T9 指令接口） */
+  /** 相机飞行至楼宇（A3 指令接口） */
   flyToBuilding(buildingId: string): boolean {
     return this.fly?.flyToBuilding(buildingId) ?? false
   }
@@ -182,6 +169,20 @@ class SceneEngine {
   /** 相机回总览（A3） */
   flyToOverview(): void {
     this.fly?.flyToOverview()
+  }
+
+  /** 进入漫游巡航（A3/F5） */
+  startCruise(): void {
+    this.cruise?.start()
+  }
+
+  /** 退出漫游巡航（相机补间回总览） */
+  stopCruise(): void {
+    this.cruise?.stop()
+  }
+
+  get isTouring(): boolean {
+    return this.cruise?.isTouring ?? false
   }
 
   /** 停止渲染循环并摘除画布（App 卸载时调用）。
@@ -193,11 +194,10 @@ class SceneEngine {
     window.removeEventListener('resize', this.resizeHandler)
     this.teardownPicking?.()
     this.teardownPicking = null
-    this.eventUnsubscribers.forEach((unsub) => unsub())
-    this.eventUnsubscribers = []
     this.controls?.dispose()
     this.controls = null
     this.fly = null
+    this.cruise = null
     if (this.renderer?.domElement.parentElement) {
       this.renderer.domElement.parentElement.removeChild(this.renderer.domElement)
     }
