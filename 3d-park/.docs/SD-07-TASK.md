@@ -65,31 +65,46 @@
   - 日期：2026-11-26
 
 ## T5 楼宇聚焦与信息面板（M4/M8）
-- 状态：⬜
+- 状态：✅
 - 方案：点击楼宇→聚焦态+右侧滑出信息面板（楼层/面积/企业/能耗），关闭或点空白返回总览。
 - 步骤：
-  1. 楼宇 mesh 与元数据绑定
-  2. React 信息面板组件（SD-03 P2 布局）
-- 涉及文件：code/src/hud/BuildingInfoPanel.tsx 等
-- Review 记录：（待执行）
+  1. atoms.ts 建立 A5 状态源（sceneState/touring/selectedBuildingId/currentAlarm，T8/T9 复用）。✅
+  2. HudLayer 订阅 A2 事件总线同步原子（点楼→focus、空白→overview；告警态点楼先收回告警）。✅
+  3. BuildingInfoPanel 右侧滑出组件（数据全部读 parkConfig，关闭按钮回总览+相机归位）。✅
+- 涉及文件：code/src/state/atoms.ts、code/src/hud/{HudLayer.tsx,BuildingInfoPanel.tsx}、code/src/scene/SceneEngine.ts（appendUpdater）、code/src/App.tsx、code/src/index.css
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：点击 B04 面板 open，标题/楼层 6 层/面积 9,800m²/企业（环湖金服、禾光生物）/能耗 2,100 kWh/日 与 mock 一致，截图佐证。✅
+  - 自测项 2：关闭按钮与点空白均收起面板并回总览 (100,78,178)。✅
+  - 自测发现并修复：关闭按钮只置 sceneState 未清 selectedBuildingIdAtom → 面板不收起；补 setSelectedId(null) 复测通过。
+  - 日期：2026-11-26
 
 ## T6 标题栏与指标卡片（M5/M8）
-- 状态：⬜
+- 状态：✅
 - 方案：顶部标题栏（园区名+时间）+ 左上 3 张指标卡片，浅色玻璃拟态 + 蓝色 #1E90FF 点缀。
 - 步骤：
-  1. HUD 布局与样式（SD-03 设计规范）
-  2. 接入 mock 指标数据
-- 涉及文件：code/src/hud/TitleBar.tsx、code/src/hud/MetricCards.tsx 等
-- Review 记录：（待执行）
+  1. TitleBar（园区名取 parkConfig.name + 每秒实时时钟）。✅
+  2. MetricCards 左上竖排 3 卡（入驻率/能耗 kWh/日/告警数），告警数订阅 currentAlarmAtom 联动。✅
+  3. index.css 按 SD-03 规范落玻璃拟态/圆角/胶囊按钮/滑出动画/红线点缀。✅
+- 涉及文件：code/src/hud/{TitleBar.tsx,MetricCards.tsx}、code/src/index.css
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：标题栏"星澜科技园 · 3D 智慧园区"+ 2026-11-26 实时时间；3 卡 87.5% / 36,050 kWh/日 / 0 与 mock 一致，截图佐证。✅
+  - 自测项 2：告警数随告警 0→1、关闭 1→0 联动。✅
+  - 日期：2026-11-26
 
 ## T7 告警演示（M6/M8）
-- 状态：⬜
+- 状态：✅
 - 方案：triggerMockAlarm 随机选楼→高亮闪烁材质+红色扩散标记，右侧滑出告警详情面板；dismissAlarm 消退还原。
 - 步骤：
-  1. 告警注入与标记动画
-  2. 告警详情面板组件（SD-03 P3 布局）
-- 涉及文件：code/src/scene/alarm/、code/src/hud/AlarmPanel.tsx 等
-- Review 记录：（待执行）
+  1. alarm.ts（M6/A4）：随机楼/模板/楼层生成 AlarmInstance，楼体 emissive 红色脉冲 + 楼顶红色扩散圆环（逐帧 updater），dismissAlarm 材质还原+标记移除。✅
+  2. ControlBar 底部胶囊"模拟告警"按钮（含再次触发互斥：先 dismiss 旧告警+收回信息面板）。✅
+  3. AlarmPanel 右侧滑出（类型/位置/时间/状态标签/描述/处理完毕演示按钮，SD-03 P3）。✅
+- 涉及文件：code/src/scene/alarm/alarm.ts、code/src/hud/{ControlBar.tsx,AlarmPanel.tsx}、code/src/scene/SceneEngine.ts、code/src/index.css
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：触发→面板 open（能耗告警/国际会议中心·2层/13:58:18/处理中/描述）、场景红色圆环 1 个且楼体红色高亮、卡片 0→1，截图佐证。✅
+  - 自测项 2：处理完毕→面板收起、圆环 0、卡片 1→0（复测通过）。✅
+  - 自测项 3：告警态点楼宇→先 dismiss 旧告警再聚焦（互斥），告警面板关闭/计数归零/信息面板打开。✅
+  - 自测发现并修复：处理完毕只 dismiss 场景未清 currentAlarmAtom → 面板不收起、计数不归零；补 setAlarm(null) 复测通过。
+  - 日期：2026-11-26
 
 ## T8 漫游巡航（M7/M3）
 - 状态：⬜

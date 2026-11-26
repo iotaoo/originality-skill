@@ -141,6 +141,11 @@ class SceneEngine {
     this.frameUpdaters = updaters
   }
 
+  /** 追加单个逐帧更新器（告警标记等运行期动画） */
+  appendUpdater(updater: FrameUpdater): void {
+    this.frameUpdaters.push(updater)
+  }
+
   /** 挂载交互层：自由交互控件 + 相机飞行 + 楼宇点击拾取（buildPark 之后调用，需楼宇组）。
    *  事件接线（A2→A3）：点击楼宇 → flyToBuilding 聚焦；点击空白 → flyToOverview 回总览。 */
   setupInteraction(_container: HTMLElement, buildingsGroup: THREE.Object3D): void {

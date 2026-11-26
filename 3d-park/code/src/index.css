@@ -6,4 +6,242 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+}
+
+/* ── HUD 浅色玻璃拟态（SD-03 设计规范：白 0.86 + 毛玻璃 + 蓝细描边点缀）────── */
+:root {
+  --hud-blue: #1e90ff;
+  --hud-text: #16324f;
+  --hud-text-sub: #5c6f82;
+  --hud-danger: #e53935;
+  --hud-warning: #f9a825;
+}
+
+.hud-glass {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 144, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(22, 50, 79, 0.12);
+  color: var(--hud-text);
+}
+
+@keyframes hud-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hud-fade-in {
+  animation: hud-fade-in 0.6s ease both;
+}
+
+/* 标题栏：顶部居中 */
+.hud-title-bar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 28px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  z-index: 10;
+}
+.hud-title-name {
+  font-size: 24px;
+  font-weight: 700;
+}
+.hud-title-time {
+  font-size: 12px;
+  color: var(--hud-text-sub);
+}
+
+/* 指标卡片：左上竖排 3 张 */
+.hud-metric-stack {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+.hud-metric-card {
+  width: 168px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--hud-blue); /* 蓝色强调线仅作点缀 */
+}
+.hud-metric-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.hud-metric-unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--hud-text-sub);
+  margin-left: 4px;
+}
+.hud-metric-label {
+  font-size: 12px;
+  color: var(--hud-text-sub);
+  margin-top: 4px;
+}
+.hud-metric-alarm .hud-metric-value {
+  color: var(--hud-danger);
+}
+
+/* 控制栏：底部居中胶囊条 */
+.hud-control-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+  border-radius: 9999px;
+}
+
+/* 按钮：胶囊，蓝描边 hover 提亮；告警按钮红色点缀 */
+.hud-btn {
+  border: 1px solid rgba(30, 144, 255, 0.35);
+  border-radius: 9999px;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: var(--hud-text);
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.hud-btn:hover {
+  border-color: var(--hud-blue);
+  box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.18);
+}
+.hud-btn:active {
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.3);
+}
+.hud-btn-danger {
+  border-color: rgba(229, 57, 53, 0.45);
+  color: var(--hud-danger);
+}
+.hud-btn-danger:hover {
+  border-color: var(--hud-danger);
+  box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.15);
+}
+.hud-btn-danger.active {
+  background: rgba(229, 57, 53, 0.08);
+}
+
+/* 右侧滑出面板（信息/告警共用） */
+.hud-side-panel {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: 320px;
+  padding: 20px;
+  z-index: 20;
+  transform: translateX(120%);
+  transition: transform 0.45s ease;
+}
+.hud-side-panel.open {
+  transform: translateX(0);
+}
+.hud-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(92, 111, 130, 0.12);
+  color: var(--hud-text-sub);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.hud-close-btn:hover {
+  background: rgba(92, 111, 130, 0.25);
+}
+.hud-panel-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  padding-right: 28px;
+}
+.hud-panel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.hud-panel-key {
+  color: var(--hud-text-sub);
+}
+.hud-panel-val {
+  font-weight: 500;
+}
+.hud-emphasis {
+  color: var(--hud-blue);
+}
+.hud-panel-section {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  color: var(--hud-text-sub);
+  border-top: 1px dashed rgba(30, 144, 255, 0.35);
+  padding-top: 10px;
+}
+.hud-company-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hud-company-list li {
+  font-size: 14px;
+  padding: 5px 0 5px 14px;
+  position: relative;
+}
+.hud-company-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hud-blue);
+}
+
+/* 告警面板：红色语义点缀（红色仅告警态出现） */
+.hud-alarm-title {
+  color: var(--hud-danger);
+}
+.hud-alarm-tag {
+  font-size: 12px;
+  color: #fff;
+  background: var(--hud-warning);
+  border-radius: 9999px;
+  padding: 2px 10px;
+}
+.hud-alarm-desc {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.hud-btn-danger.hud-btn {
+  width: 100%;
 }
