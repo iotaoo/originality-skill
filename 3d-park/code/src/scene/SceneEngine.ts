@@ -43,18 +43,23 @@ class SceneEngine {
   init(container: HTMLElement): void {
     if (this.renderer) {
       // 已初始化：避免重复挂载（React StrictMode 双调用 effect 防御）
+      // dispose 会摘除 resize 监听，二次 init 需重新挂载并按当前容器尺寸刷新画布
       container.appendChild(this.renderer.domElement)
       this.container = container
+      window.addEventListener('resize', this.resizeHandler)
+      this.onResize()
       this.startLoop()
       return
     }
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true })
-    // 性能措施：像素比封顶 1.5（中端设备 ≥30fps）
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5))
+    // 演示大屏优先清晰度：像素比封顶 2（Retina 下贴图与窗格不再糊）
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     this.renderer.setSize(container.clientWidth, container.clientHeight)
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping
+    this.renderer.toneMappingExposure = 1.15
     container.appendChild(this.renderer.domElement)
     this.container = container
 
@@ -70,8 +75,9 @@ class SceneEngine {
       0.1,
       1000,
     )
-    this.camera.position.set(100, 78, 178)
-    this.camera.lookAt(0, 8, 0)
+    // 略拉远，保证 80m 主塔与外环在 16:9 大屏内完整入镜
+    this.camera.position.set(118, 96, 205)
+    this.camera.lookAt(0, 10, 0)
 
     this.setupLights()
 
@@ -84,7 +90,7 @@ class SceneEngine {
     const sun = new THREE.DirectionalLight(SUN_COLOR, 2.2)
     sun.position.set(120, 160, 80)
     sun.castShadow = true
-    sun.shadow.mapSize.set(1024, 1024)
+    sun.shadow.mapSize.set(2048, 2048)
     sun.shadow.camera.left = -160
     sun.shadow.camera.right = 160
     sun.shadow.camera.top = 160

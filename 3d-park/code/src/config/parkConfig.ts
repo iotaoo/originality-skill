@@ -12,17 +12,33 @@ export interface Vector3Point {
 /** 楼宇材质风格 */
 export type BuildingStyle = 'glass' | 'stone'
 
+/**
+ * 楼体块：一栋楼由若干错落体块拼成（L 形 / 裙楼+塔楼 / 台阶形），不再是对称方盒。
+ * dx/dz 为相对楼宇中心的平面偏移，w/d/h 为体块尺寸，y 为底部离地高度，rot 为绕 Y 轴弧度。
+ */
+export interface BuildingBlock {
+  dx: number
+  dz: number
+  w: number
+  d: number
+  h: number
+  y?: number
+  rot?: number
+}
+
 /** 楼宇（数据模型见 SD-05） */
 export interface Building {
   id: string
   name: string
   position: Vector3Point
-  size: { w: number; d: number; h: number }
+  size: { w: number; d: number; h: number } // 包围盒尺寸（相机飞行/HUD 使用）
   style: BuildingStyle
   floors: number
   area: number
   companies: string[]
   energy: number
+  /** 不配置时按 size 生成单个方盒（兼容旧数据） */
+  blocks?: BuildingBlock[]
 }
 
 /** 园区级指标（M5 指标卡片） */
@@ -83,116 +99,161 @@ export const parkConfig: ParkConfig = {
   name: '星澜科技园 · 3D 智慧园区',
 
   // B01~B10 楼宇（SD-05 园区布局表）
+  // 布局刻意非对称：坐标与体块错动均打破镜像/同心圆感，形成自然生长的不规则园区
   buildings: [
     {
       id: 'B01',
       name: '星辰中心（主楼）',
-      position: { x: 0, y: 0, z: -60 },
-      size: { w: 20, d: 20, h: MAIN_BUILDING_HEIGHT },
+      position: { x: 2, y: 0, z: -62 },
+      size: { w: 28, d: 24, h: MAIN_BUILDING_HEIGHT },
       style: 'glass',
       floors: 22,
       area: 52000,
       companies: ['星澜科技总部', '澜舟 AI 实验室', '云图数据'],
       energy: 8600,
+      blocks: [
+        { dx: 0, dz: 5, w: 28, d: 16, h: 12, rot: 0.05 }, // 裙楼
+        { dx: 0, dz: -2, w: 18, d: 18, h: 80, rot: 0.05 }, // 主塔
+        { dx: 0, dz: -2, w: 11, d: 11, h: 3.5, y: 80, rot: 0.05 }, // 屋顶机房
+      ],
     },
     {
       id: 'B02',
       name: '云枢研发楼',
-      position: { x: 36, y: 0, z: -55 },
+      position: { x: 38, y: 0, z: -58 },
       size: { w: 16, d: 14, h: 43 },
       style: 'glass',
       floors: 12,
       area: 21000,
       companies: ['云枢软件', '极目视觉'],
       energy: 4200,
+      blocks: [
+        { dx: 0, dz: -3.5, w: 16, d: 7, h: 43, rot: 0.06 },
+        { dx: -4, dz: 3.5, w: 8, d: 7, h: 26, rot: 0.06 },
+      ],
     },
     {
       id: 'B03',
       name: '数智创新楼',
-      position: { x: -36, y: 0, z: -55 },
+      position: { x: -33, y: 0, z: -52 },
       size: { w: 16, d: 14, h: 36 },
       style: 'glass',
       floors: 10,
       area: 17500,
       companies: ['数智引擎', '微光芯片', '青梧设计'],
       energy: 3800,
+      blocks: [
+        { dx: 0, dz: -3.5, w: 16, d: 7, h: 36, rot: -0.07 },
+        { dx: 4, dz: 3.5, w: 8, d: 7, h: 22, rot: -0.07 },
+      ],
     },
     {
       id: 'B04',
       name: '环湖办公楼 A',
-      position: { x: 30, y: 0, z: -28 },
+      position: { x: 32, y: 0, z: -26 },
       size: { w: 18, d: 12, h: 22 },
       style: 'stone',
       floors: 6,
       area: 9800,
       companies: ['环湖金服', '禾光生物'],
       energy: 2100,
+      blocks: [
+        { dx: 0, dz: 2, w: 18, d: 12, h: 12, rot: -0.09 },
+        { dx: -3, dz: -2, w: 12, d: 8, h: 22, rot: -0.09 },
+      ],
     },
     {
       id: 'B05',
       name: '环湖办公楼 B',
-      position: { x: -30, y: 0, z: -28 },
+      position: { x: -28, y: 0, z: -31 },
       size: { w: 18, d: 12, h: 22 },
       style: 'stone',
       floors: 6,
       area: 9800,
       companies: ['澄海咨询', '跃迁智造'],
       energy: 2050,
+      blocks: [
+        { dx: 0, dz: 2, w: 18, d: 12, h: 12, rot: 0.08 },
+        { dx: 3, dz: -2, w: 12, d: 8, h: 22, rot: 0.08 },
+      ],
     },
     {
       id: 'B06',
       name: '数据中心',
-      position: { x: 46, y: 0, z: 46 },
+      position: { x: 48, y: 0, z: 44 },
       size: { w: 24, d: 16, h: 15 },
       style: 'stone',
       floors: 4,
       area: 12000,
       companies: ['磐石算力', '恒辰存储'],
       energy: 6400,
+      blocks: [
+        { dx: 0, dz: 0, w: 24, d: 16, h: 9, rot: 0.11 },
+        { dx: 5, dz: -3, w: 14, d: 10, h: 15, rot: 0.11 },
+        { dx: -8, dz: 3, w: 7, d: 6, h: 6, rot: 0.11 },
+      ],
     },
     {
       id: 'B07',
       name: '国际会议中心',
-      position: { x: -32, y: 0, z: 22 },
+      position: { x: -34, y: 0, z: 20 },
       size: { w: 30, d: 18, h: 11 },
       style: 'glass',
       floors: 3,
       area: 8600,
       companies: ['会展运营中心', '礼宾服务部'],
       energy: 1500,
+      blocks: [
+        { dx: 0, dz: 0, w: 30, d: 18, h: 9, rot: -0.13 },
+        { dx: 6, dz: -8, w: 12, d: 8, h: 11, rot: -0.13 },
+        { dx: -9, dz: 10, w: 13, d: 6, h: 6, rot: -0.13 }, // 前厅
+      ],
     },
     {
       id: 'B08',
       name: '人才公寓',
-      position: { x: -42, y: 0, z: -78 },
+      position: { x: -40, y: 0, z: -70 },
       size: { w: 15, d: 12, h: 40 },
       style: 'stone',
       floors: 11,
       area: 15000,
       companies: ['悦居公寓管理', '园区物业'],
       energy: 3300,
+      blocks: [
+        { dx: 0, dz: 0, w: 15, d: 12, h: 40, rot: 0.1 },
+        { dx: -9, dz: 5, w: 9, d: 7, h: 9, rot: 0.1 },
+      ],
     },
     {
       id: 'B09',
       name: '智造实验楼',
-      position: { x: 56, y: 0, z: 6 },
+      position: { x: 56, y: 0, z: 4 },
       size: { w: 20, d: 14, h: 18 },
       style: 'stone',
       floors: 5,
       area: 10500,
       companies: ['智造中试基地', '精工机器人'],
       energy: 2900,
+      blocks: [
+        { dx: 0, dz: -3, w: 20, d: 8, h: 14, rot: -0.08 },
+        { dx: 4, dz: 4, w: 12, d: 8, h: 18, rot: -0.08 },
+        { dx: -7, dz: 4, w: 6, d: 6, h: 9, rot: -0.08 },
+      ],
     },
     {
       id: 'B10',
       name: '生活配套楼（商业/餐饮）',
-      position: { x: 10, y: 0, z: 74 },
+      position: { x: 12, y: 0, z: 76 },
       size: { w: 26, d: 14, h: 8 },
       style: 'stone',
       floors: 2,
       area: 5600,
       companies: ['邻里食集', '便利优选', '运动驿站'],
       energy: 1200,
+      blocks: [
+        { dx: 0, dz: 0, w: 26, d: 10, h: 8, rot: 0.12 },
+        { dx: -8, dz: 8, w: 10, d: 7, h: 5, rot: 0.12 },
+      ],
     },
   ],
 

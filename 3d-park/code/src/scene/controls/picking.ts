@@ -37,12 +37,17 @@ export function setupPicking(
     }
 
     raycaster.setFromCamera(up, camera)
-    const hits = raycaster.intersectObjects(buildingsGroup.children, false)
-    if (hits.length > 0) {
-      const buildingId = hits[0].object.userData.buildingId as string | undefined
-      if (buildingId) {
-        emit('building-click', { buildingId })
-        return
+    // 楼体现为「每栋一个 Group + 多体块/屋檐 mesh」，需递归命中并向上回溯 buildingId
+    const hits = raycaster.intersectObjects(buildingsGroup.children, true)
+    for (const hit of hits) {
+      let obj: THREE.Object3D | null = hit.object
+      while (obj) {
+        const buildingId = obj.userData.buildingId as string | undefined
+        if (buildingId) {
+          emit('building-click', { buildingId })
+          return
+        }
+        obj = obj.parent
       }
     }
     emit('scene-click-blank')

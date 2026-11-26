@@ -6,13 +6,31 @@ import SceneEngine from '../SceneEngine'
 const ALARM_COLOR = 0xe53935 // 语义色：告警红（SD-03 设计规范，红色仅告警态出现）
 
 interface AlarmVisual {
-  mesh: THREE.Mesh
+  mats: THREE.MeshStandardMaterial[]
   originalEmissive: number[]
   originalIntensity: number[]
   ring: THREE.Mesh
   ringGeo: THREE.RingGeometry
   ringMat: THREE.MeshBasicMaterial
   updater: (delta: number) => void
+}
+
+/** 收集单栋楼的主楼体材质（多体块/共享贴图，但材质实例按楼独立） */
+function collectBuildingMaterials(scene: THREE.Scene, buildingId: string): THREE.MeshStandardMaterial[] {
+  const root = scene.getObjectByName('buildings')
+  if (!root) return []
+  const group = root.children.find((child) => child.userData.buildingId === buildingId)
+  if (!group) return []
+  const unique = new Set<THREE.MeshStandardMaterial>()
+  group.traverse((obj) => {
+    if (!obj.userData.tintable) return
+    const mesh = obj as THREE.Mesh
+    const list = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.Material[]
+    for (const mat of list) {
+      if (mat instanceof THREE.MeshStandardMaterial) unique.add(mat)
+    }
+  })
+  return [...unique]
 }
 
 const activeAlarms: AlarmInstance[] = []
@@ -46,10 +64,8 @@ export function triggerMockAlarm(): AlarmInstance {
     status: 'active',
   }
 
-  // 高亮闪烁：楼体材质 emissive 红色脉冲（保存原值以便还原；楼宇材质均为 MeshStandardMaterial）
-  const group = scene.getObjectByName('buildings')
-  const mesh = group?.children.find((m) => m.userData.buildingId === building.id) as THREE.Mesh
-  const mats = (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.MeshStandardMaterial[]
+  // 高亮闪烁：楼体材质 emissive 红色脉冲（保存原值以便还原）
+  const mats = collectBuildingMaterials(scene, building.id)
   const originalEmissive = mats.map((m) => m.emissive.getHex())
   const originalIntensity = mats.map((m) => m.emissiveIntensity)
   mats.forEach((m) => {
@@ -83,7 +99,7 @@ export function triggerMockAlarm(): AlarmInstance {
     ringMat.opacity = 0.85 * (1 - phase)
   }
 
-  visuals.set(instance.id, { mesh, originalEmissive, originalIntensity, ring, ringGeo, ringMat, updater })
+  visuals.set(instance.id, { mats, originalEmissive, originalIntensity, ring, ringGeo, ringMat, updater })
   activeAlarms.push(instance)
   alarmFloors.set(instance.id, floor)
   return instance
@@ -93,10 +109,7 @@ export function triggerMockAlarm(): AlarmInstance {
 export function dismissAlarm(id: string): void {
   const visual = visuals.get(id)
   if (!visual) return
-  const mats = (Array.isArray(visual.mesh.material)
-    ? visual.mesh.material
-    : [visual.mesh.material]) as THREE.MeshStandardMaterial[]
-  mats.forEach((m, i) => {
+  visual.mats.forEach((m, i) => {
     m.emissive.setHex(visual.originalEmissive[i])
     m.emissiveIntensity = visual.originalIntensity[i]
   })

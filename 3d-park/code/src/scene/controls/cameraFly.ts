@@ -10,8 +10,8 @@ function easeInOutCubic(t: number): number {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 }
 
-const OVERVIEW_POSITION = new THREE.Vector3(100, 78, 178)
-const OVERVIEW_TARGET = new THREE.Vector3(0, 8, 0)
+const OVERVIEW_POSITION = new THREE.Vector3(118, 96, 205)
+const OVERVIEW_TARGET = new THREE.Vector3(0, 10, 0)
 
 export class CameraFlyController {
   private controls: OrbitControls
