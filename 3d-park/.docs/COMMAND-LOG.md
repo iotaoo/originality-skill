@@ -26,3 +26,4 @@
 | 2026-11-26 | retry plan | 按用户澄清落盘 SD-06 两项（任务粒度认同；T3 分档标准引用 SD-08 认可），消除全部 [待确认] | 完成，声明可 confirm plan |
 | 2026-11-26 | confirm plan | 校验门通过（无残留待确认、F1~F5 全覆盖、SD-07 双写一致），冻结 SD-06，SD-07 就绪解锁 T1~T9；validate_docs PASS | 完成，建议开新会话 resume |
 | 2026-11-26 | T1 | 门 3 方案块获认可后实现 code/ 脚手架 + SceneEngine；dev/tsc/浏览器实测通过，Review 双写 ✅，git commit 带任务号 | 完成 |
+| 2026-11-26 | T2 | 门 3 方案块获认可后实现 src/config/parkConfig.ts；tsc+浏览器动态 import 实测通过，Review 双写 ✅，git commit 带任务号 | 完成 |

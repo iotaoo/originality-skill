@@ -20,13 +20,18 @@
   - 日期：2026-11-26
 
 ## T2 mock 配置模块（M9）
-- 状态：⬜
+- 状态：✅
 - 方案：src/config/parkConfig.ts 定义 ParkConfig/Building/AlarmInstance 类型并填入 B01~B10、指标、告警模板、巡航路径数据。
 - 步骤：
-  1. 定义类型（companies 每楼 2~3 家、energy kWh/日、巡航 8 点/1.5 倍主楼高度）
-  2. 按 SD-05 园区布局表填入 10 栋楼宇数据
+  1. 定义类型（BuildingStyle/ParkConfig/Building/Metrics/AlarmTemplate/AlarmInstance/Vector3Point，配置层零 Three.js 依赖）。✅
+  2. 按 SD-05 园区布局表填入 10 栋楼宇数据（坐标原点=景观湖，-Z 北/+Z 南，层高 3.6m 估算高度）。✅
+  3. 巡航路径 8 点（半径 95 外圈，y=120=主楼 1.5 倍）、4 条告警模板、园区指标、loadParkConfig（A1，50ms 延迟）。✅
 - 涉及文件：code/src/config/parkConfig.ts
-- Review 记录：（待执行）
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：`npx tsc`（strict）无错。✅
+  - 自测项 2：浏览器动态 import 实测——buildingCount=10（B01~B10 连续）、companiesOk（每楼 2~3 家）、heightFloorsOk（round(h/3.6)=floors）、cruisePoints=8 且 y=120、metrics.energy 与各楼 energy 合计一致（36050）、alarmTemplates=4、loadParkConfig await 正常返回。✅
+  - "配置被 M2/M4/M5/M6/M7 消费无硬编码残留"将在 T3/T5~T8 逐任务兑现验收。
+  - 日期：2026-11-26
 
 ## T3 园区程序化建模（M2）
 - 状态：⬜
