@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="sans-serif">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFE3FA"/><stop offset="1" stop-color="#EAF6E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky2)"/>
+  <rect x="1" y="1" width="1918" height="1078" fill="none" stroke="#5C6F82" stroke-opacity="0.4" stroke-dasharray="6 6"/>
+  <text x="30" y="40" fill="#16324F" font-size="16">P2 楼宇聚焦态 · 线框评审稿（拟真园区方向）· 非视觉稿</text>
+
+  <!-- 顶部标题栏 -->
+  <rect x="760" y="24" width="400" height="56" rx="10" fill="#FFFFFF" fill-opacity="0.88" stroke="#1E90FF" stroke-opacity="0.35"/>
+  <text x="960" y="60" fill="#16324F" font-size="20" font-weight="700" text-anchor="middle">云栖智慧园区</text>
+
+  <!-- 3D 视口：拟真环境 + 聚焦楼宇放大居中 -->
+  <rect x="300" y="380" width="1080" height="540" rx="24" fill="#CDEBC4" stroke="#7CB342" stroke-opacity="0.8"/>
+  <g fill="#2E7D32" fill-opacity="0.85">
+    <circle cx="380" cy="600" r="16"/><circle cx="500" cy="760" r="14"/><circle cx="1120" cy="620" r="16"/>
+    <circle cx="1280" cy="780" r="14"/><circle cx="620" cy="880" r="14"/>
+  </g>
+  <path d="M 320 850 L 1360 850" stroke="#B0BEC5" stroke-width="20" fill="none"/>
+  <g fill="#ECEFF1" stroke="#90A4AE" opacity="0.55">
+    <rect x="380" y="560" width="100" height="70"/><rect x="530" y="520" width="120" height="85"/>
+    <rect x="1080" y="560" width="100" height="70"/><rect x="1240" y="600" width="110" height="70"/>
+  </g>
+  <rect x="760" y="330" width="200" height="330" fill="#ECEFF1" stroke="#1E90FF" stroke-width="3"/>
+  <g stroke="#90A4AE" opacity="0.7">
+    <line x1="760" y1="420" x2="960" y2="420"/><line x1="760" y1="510" x2="960" y2="510"/><line x1="760" y1="600" x2="960" y2="600"/>
+  </g>
+  <text x="860" y="300" fill="#16324F" font-size="16" font-weight="700" text-anchor="middle">研发楼 A</text>
+  <line x1="964" y1="500" x2="1300" y2="440" stroke="#E53935" stroke-dasharray="4 4"/>
+  <text x="1308" y="436" fill="#16324F" font-size="13">② 选中楼宇放大居中（蓝框仅为选中态），相机约1s平滑飞至，其余楼宇弱化</text>
+
+  <!-- 返回提示 -->
+  <rect x="40" y="980" width="220" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.9" stroke="#1E90FF" stroke-opacity="0.35"/>
+  <text x="150" y="1008" fill="#16324F" font-size="14" text-anchor="middle">← 关闭面板返回总览</text>
+  <line x1="264" y1="1002" x2="420" y2="960" stroke="#E53935" stroke-dasharray="4 4"/>
+  <text x="428" y="956" fill="#16324F" font-size="13">④ 关闭方式：右上角× / 点击空白处</text>
+
+  <!-- 右侧楼宇信息面板（浅色玻璃） -->
+  <rect x="1400" y="140" width="440" height="560" rx="10" fill="#FFFFFF" fill-opacity="0.9" stroke="#1E90FF" stroke-opacity="0.35"/>
+  <line x1="1300" y1="200" x2="1396" y2="170" stroke="#E53935" stroke-dasharray="4 4"/>
+  <text x="1308" y="160" fill="#16324F" font-size="13">③ 信息面板：右侧滑出（浅色玻璃，园区画面仍为主角）</text>
+  <text x="1432" y="190" fill="#16324F" font-size="20" font-weight="700">研发楼 A · 信息面板</text>
+  <rect x="1808" y="168" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#5C6F82"/>
+  <text x="1822" y="188" fill="#5C6F82" font-size="14" text-anchor="middle">×</text>
+  <text x="1432" y="240" fill="#5C6F82" font-size="14">楼层：8 层　面积：12,000㎡　建成：2021</text>
+  <line x1="1424" y1="264" x2="1816" y2="264" stroke="#1E90FF" stroke-opacity="0.25"/>
+  <text x="1432" y="296" fill="#16324F" font-size="15" font-weight="700">入驻企业（演示数据）</text>
+  <g fill="#5C6F82" font-size="14">
+    <text x="1432" y="330">· 星云科技（3F~5F）</text>
+    <text x="1432" y="360">· 蓝鲸智能（6F）</text>
+    <text x="1432" y="390">· 云杉数据（7F）</text>
+    <text x="1432" y="420">· 空置：8F</text>
+  </g>
+  <line x1="1424" y1="446" x2="1816" y2="446" stroke="#1E90FF" stroke-opacity="0.25"/>
+  <text x="1432" y="478" fill="#16324F" font-size="15" font-weight="700">今日能耗</text>
+  <rect x="1432" y="500" width="384" height="10" rx="5" fill="#ECEFF1"/>
+  <rect x="1432" y="500" width="240" height="10" rx="5" fill="#1E90FF"/>
+  <text x="1432" y="546" fill="#5C6F82" font-size="14">4,200 kWh（占园区 13%）</text>
+  <rect x="1432" y="580" width="120" height="30" rx="15" fill="#2E7D32" fill-opacity="0.15" stroke="#2E7D32"/>
+  <text x="1492" y="600" fill="#2E7D32" font-size="13" text-anchor="middle">状态：正常</text>
+</svg>

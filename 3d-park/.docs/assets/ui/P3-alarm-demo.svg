@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="sans-serif">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BFE3FA"/><stop offset="1" stop-color="#EAF6E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky3)"/>
+  <rect x="1" y="1" width="1918" height="1078" fill="none" stroke="#5C6F82" stroke-opacity="0.4" stroke-dasharray="6 6"/>
+  <text x="30" y="40" fill="#16324F" font-size="16">P3 告警演示态 · 线框评审稿（拟真园区方向）· 非视觉稿</text>
+  <text x="30" y="64" fill="#5C6F82" font-size="13">红色仅用于告警态，不铺满场景；告警结束即消退，园区恢复自然色</text>
+
+  <!-- 顶部标题栏 -->
+  <rect x="760" y="24" width="400" height="56" rx="10" fill="#FFFFFF" fill-opacity="0.88" stroke="#1E90FF" stroke-opacity="0.35"/>
+  <text x="960" y="60" fill="#16324F" font-size="20" font-weight="700" text-anchor="middle">云栖智慧园区</text>
+
+  <!-- 3D 视口：拟真园区 + 告警楼宇高亮 -->
+  <rect x="300" y="380" width="1080" height="540" rx="24" fill="#CDEBC4" stroke="#7CB342" stroke-opacity="0.8"/>
+  <g fill="#2E7D32" fill-opacity="0.85">
+    <circle cx="380" cy="600" r="16"/><circle cx="500" cy="760" r="14"/><circle cx="1120" cy="620" r="16"/>
+    <circle cx="1280" cy="780" r="14"/><circle cx="620" cy="880" r="14"/>
+  </g>
+  <path d="M 320 850 L 1360 850" stroke="#B0BEC5" stroke-width="20" fill="none"/>
+  <g fill="#ECEFF1" stroke="#90A4AE" opacity="0.55">
+    <rect x="380" y="560" width="100" height="70"/><rect x="530" y="520" width="120" height="85"/>
+    <rect x="1000" y="540" width="110" height="80"/><rect x="1240" y="600" width="110" height="70"/>
+  </g>
+  <rect x="720" y="500" width="120" height="120" fill="#E53935" fill-opacity="0.28" stroke="#E53935" stroke-width="3"/>
+  <circle cx="780" cy="470" r="26" fill="none" stroke="#E53935" stroke-width="2" opacity="0.8"/>
+  <circle cx="780" cy="470" r="40" fill="none" stroke="#E53935" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="780" cy="470" r="8" fill="#E53935"/>
+  <text x="780" y="650" fill="#E53935" font-size="15" font-weight="700" text-anchor="middle">数据中心</text>
+  <line x1="820" y1="440" x2="1360" y2="330" stroke="#E53935" stroke-dasharray="4 4"/>
+  <text x="1368" y="326" fill="#16324F" font-size="13">② 告警楼宇：红色高亮闪烁 + 锚点标记扩散脉冲（仅告警态）</text>
+
+  <!-- 指标卡片：告警数变化 -->
+  <g fill="#FFFFFF" fill-opacity="0.88" stroke="#1E90FF" stroke-opacity="0.35">
+    <rect x="40" y="100" width="240" height="96" rx="10"/>
+    <rect x="40" y="212" width="240" height="96" rx="10"/>
+    <rect x="40" y="324" width="240" height="96" rx="10" stroke="#E53935" stroke-opacity="0.7"/>
+  </g>
+  <g fill="#16324F">
+    <text x="64" y="136" font-size="13" fill="#5C6F82">入驻率</text>
+    <text x="64" y="176" font-size="32" font-weight="700">92.5%</text>
+    <text x="64" y="248" font-size="13" fill="#5C6F82">今日能耗</text>
+    <text x="64" y="288" font-size="32" font-weight="700">3.2万 kWh</text>
+    <text x="64" y="360" font-size="13" fill="#5C6F82">告警数</text>
+    <text x="64" y="400" font-size="32" font-weight="700" fill="#E53935">3 ↑</text>
+  </g>
+  <line x1="284" y1="400" x2="420" y2="460" stroke="#E53935" stroke-dasharray="4 4"/>
+  <text x="428" y="456" fill="#16324F" font-size="13">① 触发后告警数卡片数值 +1 并红色强调</text>
+
+  <!-- 右侧告警详情面板（浅色玻璃+红描边） -->
+  <rect x="1400" y="180" width="440" height="400" rx="10" fill="#FFFFFF" fill-opacity="0.92" stroke="#E53935" stroke-opacity="0.7"/>
+  <text x="1432" y="226" fill="#16324F" font-size="20" font-weight="700">告警详情</text>
+  <rect x="1808" y="204" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#5C6F82"/>
+  <text x="1822" y="224" fill="#5C6F82" font-size="14" text-anchor="middle">×</text>
+  <line x1="1424" y1="252" x2="1816" y2="252" stroke="#E53935" stroke-opacity="0.3"/>
+  <g font-size="14">
+    <text x="1432" y="290" fill="#5C6F82">类型：</text><text x="1490" y="290" fill="#F9A825">机房温度过高（演示）</text>
+    <text x="1432" y="326" fill="#5C6F82">位置：</text><text x="1490" y="326" fill="#16324F">数据中心 · B1 机房</text>
+    <text x="1432" y="362" fill="#5C6F82">时间：</text><text x="1490" y="362" fill="#16324F">2026-11-26 10:02</text>
+  </g>
+  <rect x="1432" y="390" width="96" height="30" rx="15" fill="#E53935" fill-opacity="0.15" stroke="#E53935"/>
+  <text x="1480" y="410" fill="#E53935" font-size="13" text-anchor="middle">未处理</text>
+  <text x="1432" y="460" fill="#5C6F82" font-size="14">建议：检查 B1 空调机组（演示文案）</text>
+  <rect x="1432" y="490" width="120" height="34" rx="17" fill="#E53935" fill-opacity="0.2" stroke="#E53935"/>
+  <text x="1492" y="512" fill="#16324F" font-size="14" text-anchor="middle">标记处理</text>
+  <line x1="1400" y1="600" x2="1300" y2="640" stroke="#E53935" stroke-dasharray="4 4"/>
+  <text x="1308" y="650" fill="#16324F" font-size="13">③ 告警详情面板：右侧滑出；关闭后标记消退，园区恢复自然色</text>
+
+  <!-- 底部控制栏：模拟告警按钮按压态 -->
+  <rect x="760" y="980" width="400" height="64" rx="32" fill="#FFFFFF" fill-opacity="0.9" stroke="#1E90FF" stroke-opacity="0.35"/>
+  <rect x="790" y="996" width="160" height="32" rx="16" fill="#1E90FF" fill-opacity="0.14" stroke="#1E90FF"/>
+  <text x="870" y="1017" fill="#16324F" font-size="14" text-anchor="middle">▶ 漫游巡航</text>
+  <rect x="970" y="996" width="160" height="32" rx="16" fill="#E53935" fill-opacity="0.35" stroke="#E53935" stroke-width="2"/>
+  <text x="1050" y="1017" fill="#16324F" font-size="14" text-anchor="middle">⚠ 模拟告警</text>
+</svg>

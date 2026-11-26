@@ -1,0 +1,93 @@
+# SD-07 任务执行
+
+> 只写：每个任务的实现步骤、涉及文件/组件、Review 记录。
+> 任务编号集合必须与 SD-06-PLAN.md 一致。回写 `✅` 前须自检 + Review 双写。
+> 阶段态：就绪（2026-11-26 SD-06 confirm plan 冻结，任务解锁；T<n> 执行前须门 3 方案块获用户认可，改码仅限 code/）
+
+## T1 工程脚手架与场景引擎（M1）
+- 状态：✅
+- 方案：`code/` 下初始化 Vite + React18 + TS + jotai 工程；src/scene/ 建场景引擎单例（Renderer/Scene/Camera/清晨平行光+环境光+阴影/RAF 循环/resize）。
+- 步骤：
+  1. 手写 Vite react-ts 脚手架配置与入口，npm install 安装 three、jotai 依赖。✅
+  2. 实现 SceneEngine 单例（init/dispose/getScene/getCamera/getRenderer）与 RAF 渲染循环，App.tsx 全屏容器挂载。✅
+  3. 写 README 启动说明；dev + tsc + 浏览器实测自验。✅
+- 涉及文件：code/{package.json, package-lock.json, vite.config.ts, tsconfig.json, index.html, README.md, src/main.tsx, src/index.css, src/App.tsx, src/scene/SceneEngine.ts}
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：`npm run dev` 启动 → Vite 5.4.21 ready in 441ms，日志无报错，HTTP 200。✅
+  - 自测项 2：浏览器实测 → canvas 存在、尺寸 1440×682、WebGL 上下文 `isContextLost()=false`、天空底色正常渲染，截图确认。✅
+  - 自测项 3：`npx tsc`（strict + noUnusedLocals/Parameters）无错。✅
+  - 自测发现并修复：StrictMode 双调用 effect 时 `dispose()` 销毁 renderer 但单例二次 init 复用该 renderer 的隐患 → 改为只停止循环/摘除画布、不销毁 GL 资源，复测通过。
+  - 日期：2026-11-26
+
+## T2 mock 配置模块（M9）
+- 状态：⬜
+- 方案：src/config/parkConfig.ts 定义 ParkConfig/Building/AlarmInstance 类型并填入 B01~B10、指标、告警模板、巡航路径数据。
+- 步骤：
+  1. 定义类型（companies 每楼 2~3 家、energy kWh/日、巡航 8 点/1.5 倍主楼高度）
+  2. 按 SD-05 园区布局表填入 10 栋楼宇数据
+- 涉及文件：code/src/config/parkConfig.ts
+- Review 记录：（待执行）
+
+## T3 园区程序化建模（M2）
+- 状态：⬜
+- 方案：src/scene/builders/ 按元素分组（地面/楼宇/道路/绿化/水景/车辆行人）；运动行为封装 src/scene/motion/ 独立模块，模块头注释 `// 模块名：作用`。
+- 步骤：
+  1. 地面/草坪/道路/树木/景观湖喷泉程序化搭建
+  2. 按 mock 配置生成 10 栋楼宇（玻璃幕墙/浅灰石材材质）
+  3. 车辆行人简化路径移动（运动模块驱动）
+- 涉及文件：code/src/scene/builders/、code/src/scene/motion/
+- Review 记录：（待执行）
+
+## T4 自由交互与相机飞行（M3）
+- 状态：⬜
+- 方案：OrbitControls + Raycaster 拾取 + flyToBuilding 补间；事件总线（A2）输出 building-click/scene-click-blank。
+- 步骤：
+  1. OrbitControls 自由交互
+  2. 点击拾取与相机 1s 平滑飞行
+- 涉及文件：code/src/scene/controls/、code/src/scene/events/
+- Review 记录：（待执行）
+
+## T5 楼宇聚焦与信息面板（M4/M8）
+- 状态：⬜
+- 方案：点击楼宇→聚焦态+右侧滑出信息面板（楼层/面积/企业/能耗），关闭或点空白返回总览。
+- 步骤：
+  1. 楼宇 mesh 与元数据绑定
+  2. React 信息面板组件（SD-03 P2 布局）
+- 涉及文件：code/src/hud/BuildingInfoPanel.tsx 等
+- Review 记录：（待执行）
+
+## T6 标题栏与指标卡片（M5/M8）
+- 状态：⬜
+- 方案：顶部标题栏（园区名+时间）+ 左上 3 张指标卡片，浅色玻璃拟态 + 蓝色 #1E90FF 点缀。
+- 步骤：
+  1. HUD 布局与样式（SD-03 设计规范）
+  2. 接入 mock 指标数据
+- 涉及文件：code/src/hud/TitleBar.tsx、code/src/hud/MetricCards.tsx 等
+- Review 记录：（待执行）
+
+## T7 告警演示（M6/M8）
+- 状态：⬜
+- 方案：triggerMockAlarm 随机选楼→高亮闪烁材质+红色扩散标记，右侧滑出告警详情面板；dismissAlarm 消退还原。
+- 步骤：
+  1. 告警注入与标记动画
+  2. 告警详情面板组件（SD-03 P3 布局）
+- 涉及文件：code/src/scene/alarm/、code/src/hud/AlarmPanel.tsx 等
+- Review 记录：（待执行）
+
+## T8 漫游巡航（M7/M3）
+- 状态：⬜
+- 方案：按巡航路径点（8 点环绕外圈高空）做相机路径动画，控制栏一键进入/退出。
+- 步骤：
+  1. 路径插值与镜头朝向
+  2. 漫游按钮接入
+- 涉及文件：code/src/scene/cruise/、code/src/hud/ControlBar.tsx
+- Review 记录：（待执行）
+
+## T9 状态互斥与整体联调（L4/A5）
+- 状态：⬜
+- 方案：jotai atoms 承载 SceneState/touring，进入新状态先退出旧状态；全局视觉与性能调优。
+- 步骤：
+  1. 状态机互斥逻辑
+  2. 全流程演示走查与性能调优
+- 涉及文件：code/src/state/、code/src/App.tsx
+- Review 记录：（待执行）

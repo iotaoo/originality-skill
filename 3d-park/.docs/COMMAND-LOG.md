@@ -1,0 +1,28 @@
+# COMMAND-LOG · 流程命令留痕
+
+> 每个流程命令（gen/retry/confirm/T/change/release/archive/resume 及脚本调用）实际执行后追加一行，保证生成资料有迹可循。只追加不回改。
+
+## 命令记录
+
+| 时间 | 命令 | 作用 | 结果 |
+|---|---|---|---|
+| 2026-11-26 | create project | 初始化工作区 | 完成 |
+| 2026-11-26 | gen requirement | 起草 SD-01 需求基准草案（R1~R5、Q1~Q5） | 完成，待澄清 |
+| 2026-11-26 | retry requirement | 按用户 Q1~Q5 澄清结论更新 SD-01，消除全部 [待确认] | 完成，声明可 confirm |
+| 2026-11-26 | confirm requirement | 校验门通过，冻结 SD-01，生成 SD-02 产品草案 | 完成 |
+| 2026-11-26 | retry product | 按 4 项澄清结论更新 SD-02，消除全部 [待确认] | 完成，声明可 confirm |
+| 2026-11-26 | confirm product | 校验门通过，冻结 SD-02，生成 SD-03 UI 草案 + SVG 线框 ×3 | 完成 |
+| 2026-11-26 | retry ui | 按用户反馈改拟真园区方向，生成 ref-park-aerial.png 并重绘 P1~P3 线框 | 完成，待用户评审 |
+| 2026-11-26 | retry ui（第二轮） | 4 项布局澄清落盘，消除全部 [待确认]，声明可 confirm | 完成 |
+| 2026-11-26 | confirm ui | 校验门通过，冻结 SD-03，生成 SD-04 技术选型草案（D1~D6） | 完成 |
+| 2026-11-26 | retry tech | 按用户决策落定 D1/D3/D4/D5，消除全部 [待确认] | 完成，声明可 confirm |
+| 2026-11-26 | confirm tech | 校验门通过，冻结 SD-04（D1~D6），生成 SD-05 技术方案草案（M1~M9/A1~A5） | 完成 |
+| 2026-11-26 | validate_docs | 回写后结构校验 | PASS |
+| 2026-11-26 | retry arch（第一轮） | 落定接口签名/数据模型明细/车辆行人动效+封装约定，出园区布局初稿 B01~B10；jotai 与 D5 冲突转 change 影响分析 | 完成，剩 2 项待确认 |
+| 2026-11-26 | change（引入 jotai） | 用户澄清 jotai 与 mock 无关并确认引入，修订 SD-04 D5 + SD-05（L4/A5/M8/M9/落地） | 完成，剩园区布局 1 项待确认 |
+| 2026-11-26 | validate_docs | 回写后结构校验 | PASS |
+| 2026-11-26 | confirm arch | 布局初稿用户确认无修订，冻结 SD-05，生成 SD-06 计划草案（MS1~MS3/T1~T9） | 完成 |
+| 2026-11-26 | validate_docs | 首次校验 FAIL（PLAN/TASK 双写不一致）→ 补生成 SD-07 任务草案（T1~T9）后复验 | PASS |
+| 2026-11-26 | retry plan | 按用户澄清落盘 SD-06 两项（任务粒度认同；T3 分档标准引用 SD-08 认可），消除全部 [待确认] | 完成，声明可 confirm plan |
+| 2026-11-26 | confirm plan | 校验门通过（无残留待确认、F1~F5 全覆盖、SD-07 双写一致），冻结 SD-06，SD-07 就绪解锁 T1~T9；validate_docs PASS | 完成，建议开新会话 resume |
+| 2026-11-26 | T1 | 门 3 方案块获认可后实现 code/ 脚手架 + SceneEngine；dev/tsc/浏览器实测通过，Review 双写 ✅，git commit 带任务号 | 完成 |
