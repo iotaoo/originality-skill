@@ -1,5 +1,10 @@
 // SceneEngine：Three.js 场景引擎单例，负责渲染器/场景/相机/光照/渲染循环与 resize，不依赖 React 生命周期
 import * as THREE from 'three'
+import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { createOrbitControls } from './controls/orbit'
+import { CameraFlyController } from './controls/cameraFly'
+import { setupPicking } from './controls/picking'
+import { on, type SceneEventType } from './events/eventBus'
 
 /** 清晨光照基调：暖色平行光 + 冷调环境光（SD-05 M1） */
 const SUN_COLOR = 0xffe8c0
@@ -19,6 +24,10 @@ class SceneEngine {
   private animationId = 0
   private container: HTMLElement | null = null
   private frameUpdaters: FrameUpdater[] = []
+  private controls: OrbitControls | null = null
+  private fly: CameraFlyController | null = null
+  private teardownPicking: (() => void) | null = null
+  private eventUnsubscribers: Array<() => void> = []
   private resizeHandler = () => this.onResize()
 
   private constructor() {}
@@ -96,6 +105,12 @@ class SceneEngine {
       for (const updater of this.frameUpdaters) {
         updater(delta)
       }
+      // 交互层逐帧推进：飞行补间优先，空闲时处理 OrbitControls 阻尼
+      if (this.fly?.isFlying) {
+        this.fly.update(delta)
+      } else {
+        this.controls?.update()
+      }
       this.renderer.render(this.scene, this.camera)
     }
     this.animationId = requestAnimationFrame(tick)
@@ -126,6 +141,44 @@ class SceneEngine {
     this.frameUpdaters = updaters
   }
 
+  /** 挂载交互层：自由交互控件 + 相机飞行 + 楼宇点击拾取（buildPark 之后调用，需楼宇组）。
+   *  事件接线（A2→A3）：点击楼宇 → flyToBuilding 聚焦；点击空白 → flyToOverview 回总览。 */
+  setupInteraction(_container: HTMLElement, buildingsGroup: THREE.Object3D): void {
+    if (!this.controls) {
+      this.controls = createOrbitControls(this.camera, this.renderer.domElement)
+      this.fly = new CameraFlyController(this.camera, this.controls)
+    }
+    if (!this.teardownPicking) {
+      this.teardownPicking = setupPicking(this.renderer.domElement, this.camera, buildingsGroup)
+    }
+    if (this.eventUnsubscribers.length === 0) {
+      const wire = (type: SceneEventType, action: (payload?: unknown) => void) => {
+        this.eventUnsubscribers.push(
+          on(type, (payload) => {
+            if (!this.fly?.isFlying) {
+              action(payload)
+            }
+          }),
+        )
+      }
+      wire('building-click', (payload) => {
+        const { buildingId } = payload as { buildingId: string }
+        this.flyToBuilding(buildingId)
+      })
+      wire('scene-click-blank', () => this.flyToOverview())
+    }
+  }
+
+  /** 相机飞行至楼宇（A3，供 T5/T8/T9 指令接口） */
+  flyToBuilding(buildingId: string): boolean {
+    return this.fly?.flyToBuilding(buildingId) ?? false
+  }
+
+  /** 相机回总览（A3） */
+  flyToOverview(): void {
+    this.fly?.flyToOverview()
+  }
+
   /** 停止渲染循环并摘除画布（App 卸载时调用）。
    *  引擎单例生命周期跨 React 组件挂载：仅停止循环，不销毁 renderer GL 资源，
    *  以支持 StrictMode 双调用 effect / HMR 二次 init 时安全复用。 */
@@ -133,6 +186,13 @@ class SceneEngine {
     cancelAnimationFrame(this.animationId)
     this.animationId = 0
     window.removeEventListener('resize', this.resizeHandler)
+    this.teardownPicking?.()
+    this.teardownPicking = null
+    this.eventUnsubscribers.forEach((unsub) => unsub())
+    this.eventUnsubscribers = []
+    this.controls?.dispose()
+    this.controls = null
+    this.fly = null
     if (this.renderer?.domElement.parentElement) {
       this.renderer.domElement.parentElement.removeChild(this.renderer.domElement)
     }

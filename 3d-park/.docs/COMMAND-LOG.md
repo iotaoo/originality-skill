@@ -28,3 +28,4 @@
 | 2026-11-26 | T1 | 门 3 方案块获认可后实现 code/ 脚手架 + SceneEngine；dev/tsc/浏览器实测通过，Review 双写 ✅，git commit 带任务号 | 完成 |
 | 2026-11-26 | T2 | 门 3 方案块获认可后实现 src/config/parkConfig.ts；tsc+浏览器动态 import 实测通过，Review 双写 ✅，git commit 带任务号 | 完成 |
 | 2026-11-26 | T3 | 门 3 方案块获认可后实现园区建模（builders/motion）+ 引擎逐帧挂钩；视觉对标/运动/FPS 实测通过（修复 4 项自测问题），Review 双写 ✅，git commit 带任务号 | 完成 |
+| 2026-11-26 | T4 | 门 3 方案块获认可后实现交互层（eventBus/OrbitControls/Raycaster/1s 相机飞行）+ A2→A3 接线；点击/拖拽/缩放实测通过，Review 双写 ✅，git commit 带任务号 | 完成 |

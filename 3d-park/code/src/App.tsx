@@ -15,6 +15,11 @@ export default function App() {
       if (updaters.length) {
         engine.setUpdaters(updaters)
       }
+      // 交互层：楼宇点击拾取依赖 buildings 组（T4）
+      const buildingsGroup = engine.getScene().getObjectByName('buildings')
+      if (buildingsGroup) {
+        engine.setupInteraction(containerRef.current, buildingsGroup)
+      }
     }
     return () => {
       engine.dispose()

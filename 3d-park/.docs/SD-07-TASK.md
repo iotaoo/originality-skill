@@ -50,13 +50,19 @@
   - 日期：2026-11-26
 
 ## T4 自由交互与相机飞行（M3）
-- 状态：⬜
-- 方案：OrbitControls + Raycaster 拾取 + flyToBuilding 补间；事件总线（A2）输出 building-click/scene-click-blank。
+- 状态：✅
+- 方案：OrbitControls + Raycaster 拾取 + flyToBuilding 补间；事件总线（A2）输出 building-click/scene-click-blank，并接线 A3 相机指令。
 - 步骤：
-  1. OrbitControls 自由交互
-  2. 点击拾取与相机 1s 平滑飞行
-- 涉及文件：code/src/scene/controls/、code/src/scene/events/
-- Review 记录：（待执行）
+  1. eventBus.ts（on/off/emit + 退订函数）；orbit.ts（阻尼、距离/俯仰限制）。✅
+  2. picking.ts（down/up 位移 <5px 判点击，排除拖拽误触，命中 buildings 组发事件）。✅
+  3. cameraFly.ts（1s easeInOutCubic 补间 position+target，飞行中禁用 controls；flyToOverview 回总览）；SceneEngine.setupInteraction 接线 A2→A3、逐帧推进补间/阻尼、dispose 退订；App 挂载。✅
+- 涉及文件：code/src/scene/events/eventBus.ts、code/src/scene/controls/{orbit.ts,cameraFly.ts,picking.ts}、code/src/scene/SceneEngine.ts、code/src/App.tsx
+- Review 记录（自测项/结果/日期）：
+  - 自测项 1：`npx tsc`（strict）无错。✅
+  - 自测项 2：合成单发点击 B01 → 恰好 1 次 building-click，相机 1s 内 (100,78,178)→(0,60,44) 平滑聚焦，截图确认楼体居中；点空白 → scene-click-blank 且飞回总览 (100,78,178)。✅
+  - 自测项 3：真实拖拽旋转 (100,78,178)→(64,95,187) 且未误触 click 事件；滚轮缩放距离 222.1→182.0。✅
+  - 说明：早前一次测试出现"点击双发"，经排查为测试脚本在同一页面重复订阅事件总线所致，真实点击单发 1 次（已复验），非代码缺陷。
+  - 日期：2026-11-26
 
 ## T5 楼宇聚焦与信息面板（M4/M8）
 - 状态：⬜
