@@ -1,6 +1,6 @@
 {
-  "version": "1.2.1",
-  "note": "阶段注册表：新增阶段=加规则文件+模板+注册一行；引擎不改。模板/文档编号两位数对齐（SD-00~SD-10）。当前全部阶段已启用；如需裁剪某阶段（流水线自动跳过、resolve 拒绝调用），将 enabled 置 false 即可。",
+  "version": "1.6.1",
+  "note": "阶段注册表：新增阶段=加规则文件+模板+注册一行；引擎不改。模板/文档编号两位数对齐（SD-00~SD-10）。当前全部阶段已启用；归档后新一期（续期）在 .docs/ 顶层新建 SD 文档并做溯源标注，各期次归档后在 archive/ 下平级排列。",
   "stages": [
     { "id": "SD-00", "slug": "context", "name": "导航摘要", "cmd": null, "template": "SD-00-CONTEXT.md", "rule": null, "enabled": true, "order": 0 },
     { "id": "SD-01", "slug": "requirement", "name": "需求分析", "cmd": "requirement", "template": "SD-01-REQUIREMENT.md", "rule": "s1-requirement.md", "enabled": true, "order": 1 },

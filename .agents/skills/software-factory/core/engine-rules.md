@@ -24,7 +24,9 @@
 │   ├── COMMAND-LOG.md        # 本项目流程命令留痕（逐命令追加）
 │   ├── assets/ui/            # gen ui 生成的 SVG 线框评审物料（P<n>-<slug>.svg）
 │   ├── assets/test/          # gen test 默认生成的测试快照证据（C<n>-result.png 等，--no-snapshot 可关闭）
-│   └── archive/<期次>/       # release/archive 归档（文档类）
+│   └── archive/<期次>/       # release/archive 归档（文档类，各期次平级排列）
+│       ├── <基期>/
+│       └── <新期次>/         # 续期期次完成后归档，平级不嵌套
 ├── source/                   # 只读原始材料存放处（预建，含 README 说明用途）
 │   └── README.md
 └── code/                     # SD-07 执行阶段落地的代码（仅此阶段可写）
@@ -33,11 +35,12 @@
 - `source/` **预建**并内置 `README.md` 说明文件（按模板 `source-README.md` 拷入），用途写明"用户提供的只读原始材料（需求原文、参考截图、旧版本文档等），流程文档只引用不改写"；无原始材料时目录保留说明文件即可。
 - `.docs/COMMAND-LOG.md` 随 `create project` 按模板创建：每个流程命令执行后追加一行（时间、命令、作用、结果），只追加不回改——生成资料有迹可循。
 - 各阶段文档在 `gen <stage>` 时按模板创建（注册表 `enabled` 的阶段才可 gen）。全部阶段当前已启用。
+- 期次与续期：`.docs/` 顶层永远是**活跃期次**的 SD-xx 文档；每期完成后 `release <版本>` + `archive <期次>` 把顶层 SD 文档整体平级移入 `archive/<期次>/`，各期次平级排列、不嵌套。归档后开始新一期（续期）时直接在 `.docs/` 顶层新建 SD 文档，主 CONTEXT 的 `基线期次` 记为 `archive/<基期>/`，编号接续基线最大值；`SD-CHANGELOG.md`、`COMMAND-LOG.md`、主 CONTEXT 与 `assets/` 始终留在 `.docs/` 根，不随期次迁移。续期溯源标注见 `archive-rules.md`。
 - 兼容：校验脚本对根目录直接放 SD 文档的旧布局同样识别（优先 `.docs/`）。
 
 ## 阶段推进流程
 
-1. 解析用户意图 → 查 `core/stages/_registry.json` 得到 `stage` 的 `rule` 与 `template`。
+1. 解析用户意图 → 查 `core/stages/_registry.json` 得到 `stage` 的 `rule` 与 `template`；阶段文档读写 `.docs/` 顶层（活跃期次）。
 2. 前置校验：上一启用阶段必须已 `confirm`（阶段态已越过该阶段）；否则拒绝并说明缺哪道门。
 3. 读取 `core/stages/<rule>`，按其"六段协议"执行。
 4. `gen`：从上游文档与用户对话提取内容，推断项一律写 `[待确认]`，不得编造用户未表达的事实。
@@ -58,7 +61,7 @@
 **第④步 · `.docs` 批量式提交**：项目根存在 git 仓库（`.git/` 存在）时——
 
 - **触发时机**：`SD-06-PLAN.md` 全部任务达到终态（`✅`/`⏸`，无 `⬜`/`🔁`）且本轮 `validate_docs.py` 通过后，对 `.docs/` 做一次定稿提交：`git add .docs/ && git commit -m "docs: SD-00~10 全链路文档定稿（T1-T<n>）"`。
-- **release / archive 落盘后**：版本快照与归档必须入库，追加一次 `git add .docs/ && git commit -m "docs: release <version> 快照"` 或 `"docs: archive <期次>"`。
+- **release / archive 落盘后**：版本快照与归档必须入库，追加一次 `git add .docs/ && git commit -m "docs: release <version> 快照"` 或 `"docs: archive <期次>"`（续期期次完成后的 release/archive 同样适用）。
 - **中途不提交**：阶段性的 `.docs` 变更（gen/retry/confirm/change 产生）不做单独提交，统一攒到上述时机；s7 的任务级 `git add -A` 提交会顺带带上当时文档状态，属正常现象，`.docs` 定稿以本步为准。
 - **提交动作记入 `.docs/COMMAND-LOG.md`**。项目无 git 仓库时跳过本步。
 
@@ -73,6 +76,7 @@
 1. 读 `SD-00-CONTEXT.md`。
 2. 打开 CONTEXT 索引到的正式文档，核对状态字段与 CONTEXT 是否一致。
 3. 向用户复述：当前阶段、当前任务、整体状态、待确认项、下一步；不一致处以正式文档为准并提示用户。
+4. 版本态为"已归档"且用户想继续开发时，主动提示：可开始新一期——说 `change <新一期需求描述>` 走归档续期流程（见 `archive-rules.md`），并在同一项目 `code/` 上继续开发。
 
 ## 上下文与会话交接
 

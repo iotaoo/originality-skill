@@ -31,10 +31,12 @@ description: 管理软件项目从需求、产品设计、计划、编码执行�
 | `retry <stage>` | `core/stages/<对应>.md` | 按用户反馈澄清，只改本次范围；完成后声明"可以 confirm <stage>" | 处于该阶段起草态 |
 | `confirm <stage>` | `core/engine-rules.md` + 对应阶段规则 | 校验门 → 冻结本阶段 → 生成下游草案 | 无残留 `[待确认]` + 放行声明 |
 | `T<n>` / `T<n>-T<m>` | `core/stages/s7-execution.md` | 逐任务实现 + Review 双写 | `SD-06-PLAN.md` 已 confirm |
-| `change <描述>` | `core/change-rules.md` | 产出影响分析 → 确认后只重开被波及阶段/任务 | 任意阶段 |
+| `change <描述>` | `core/change-rules.md` + `core/archive-rules.md` | 产出影响分析；触及已归档基线时按变更性质判别续期模式（新页面/新功能 → 完整周期续期；纯小修补 → 增量续期） | 任意阶段 |
 | `release <version>` | `core/archive-rules.md` | 版本定论，生成版本快照，落盘后 commit `.docs/`（引擎回写第④步） | 阶段达到发布条件 |
 | `archive <期次>` | `core/archive-rules.md` | 归档冻结，主文档留索引行，落盘后 commit `.docs/`（引擎回写第④步） | 该期次任务全 `✅`/`⏸` 且已交付 |
 | `resume` | `core/engine-rules.md` | 读 CONTEXT 核对正式文档，向用户复述当前状态 | 任意时刻 |
+
+归档后新一期需求：通过 `change` 产出影响分析，按变更性质判别续期模式——涉及**新页面/新功能**（含混合需求）统一走**完整周期续期**，在 `.docs/` 顶层新建一整套 SD 文档重走 `gen requirement → … → confirm test`（开发仍在同一项目 `code/` 上进行）；纯小修补走增量续期。完整周期续期必须做溯源三层标注（文档级继承声明 / 条目级新增·改造基线编号 / CONTEXT 续期索引表），编号接续基线最大值；完成后 `release <新版本>` 并 `archive <新期次>` 平级归档入 `archive/`，不修改已归档快照。`resume` 发现版本态"已归档"时主动提示此入口。
 
 `<stage>` 取值由 `core/stages/_registry.json` 的 `cmd` 字段定义，当前**全部 10 个阶段已启用**：`requirement`、`product`、`ui`、`tech`、`arch`、`plan`、`execution`、`test`、`deploy`、`ops`。若某阶段被标记 `enabled:false`，`resolve` 会提示"该阶段尚未启用，按六段协议补齐后再用"。
 
