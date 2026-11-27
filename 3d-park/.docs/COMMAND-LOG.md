@@ -39,3 +39,4 @@
 | 2026-11-27 | validate_docs | confirm test 回写后结构校验 | PASS |
 | 2026-11-27 | archive T1-T10 | 冻结开发+测试一期：SD-01~SD-08 与 UI/测试证据迁至 archive/T1-T10/ 并加路径基准注记，主文档留索引行，版本态置已归档，编号冻结 | 完成 |
 | 2026-11-27 | validate_docs | archive T1-T10 回写后结构校验（首次因 CONTEXT 阶段行未匹配 SD-xx 格式误报，修正后 PASS） | PASS |
+| 2026-11-27 | archive 收编（归档裁剪） | SD-09/SD-10 未走完草案内容移入 archive/T1-T10/ 并加归档基准注记，顶层保留索引行残壳（SD-10 标注本期未适用）；CONTEXT 归档落位：基线期次/版本态已归档/当前阶段已交付/下一步中性，活跃链路清空 | 完成，待 validate |
