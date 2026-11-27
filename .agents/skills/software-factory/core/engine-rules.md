@@ -53,7 +53,14 @@
 
 ## 回写顺序
 
-任何实质变更按固定顺序落盘：① 改正式文档（SD-x）→ ② 追加 `SD-CHANGELOG.md` 一行 → ③ 更新 `SD-00-CONTEXT.md` 的阶段/当前任务/整体状态/下一步。禁止只改 CONTEXT 不改正式文档。
+任何实质变更按固定顺序落盘：① 改正式文档（SD-x）→ ② 追加 `SD-CHANGELOG.md` 一行 → ③ 更新 `SD-00-CONTEXT.md` 的阶段/当前任务/整体状态/下一步 → ④ 提交（见下）。禁止只改 CONTEXT 不改正式文档。
+
+**第④步 · `.docs` 批量式提交**：项目根存在 git 仓库（`.git/` 存在）时——
+
+- **触发时机**：`SD-06-PLAN.md` 全部任务达到终态（`✅`/`⏸`，无 `⬜`/`🔁`）且本轮 `validate_docs.py` 通过后，对 `.docs/` 做一次定稿提交：`git add .docs/ && git commit -m "docs: SD-00~10 全链路文档定稿（T1-T<n>）"`。
+- **release / archive 落盘后**：版本快照与归档必须入库，追加一次 `git add .docs/ && git commit -m "docs: release <version> 快照"` 或 `"docs: archive <期次>"`。
+- **中途不提交**：阶段性的 `.docs` 变更（gen/retry/confirm/change 产生）不做单独提交，统一攒到上述时机；s7 的任务级 `git add -A` 提交会顺带带上当时文档状态，属正常现象，`.docs` 定稿以本步为准。
+- **提交动作记入 `.docs/COMMAND-LOG.md`**。项目无 git 仓库时跳过本步。
 
 ## 状态符号
 

@@ -32,8 +32,8 @@ description: 管理软件项目从需求、产品设计、计划、编码执行�
 | `confirm <stage>` | `core/engine-rules.md` + 对应阶段规则 | 校验门 → 冻结本阶段 → 生成下游草案 | 无残留 `[待确认]` + 放行声明 |
 | `T<n>` / `T<n>-T<m>` | `core/stages/s7-execution.md` | 逐任务实现 + Review 双写 | `SD-06-PLAN.md` 已 confirm |
 | `change <描述>` | `core/change-rules.md` | 产出影响分析 → 确认后只重开被波及阶段/任务 | 任意阶段 |
-| `release <version>` | `core/archive-rules.md` | 版本定论，生成版本快照 | 阶段达到发布条件 |
-| `archive <期次>` | `core/archive-rules.md` | 归档冻结，主文档留索引行 | 该期次任务全 `✅`/`⏸` 且已交付 |
+| `release <version>` | `core/archive-rules.md` | 版本定论，生成版本快照，落盘后 commit `.docs/`（引擎回写第④步） | 阶段达到发布条件 |
+| `archive <期次>` | `core/archive-rules.md` | 归档冻结，主文档留索引行，落盘后 commit `.docs/`（引擎回写第④步） | 该期次任务全 `✅`/`⏸` 且已交付 |
 | `resume` | `core/engine-rules.md` | 读 CONTEXT 核对正式文档，向用户复述当前状态 | 任意时刻 |
 
 `<stage>` 取值由 `core/stages/_registry.json` 的 `cmd` 字段定义，当前**全部 10 个阶段已启用**：`requirement`、`product`、`ui`、`tech`、`arch`、`plan`、`execution`、`test`、`deploy`、`ops`。若某阶段被标记 `enabled:false`，`resolve` 会提示"该阶段尚未启用，按六段协议补齐后再用"。
