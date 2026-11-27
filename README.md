@@ -100,7 +100,7 @@ archive 2027Q1          → 二期平级归档入 archive/2027Q1/
 | `T<n>` / `T<n>-T<m>` | 执行任务（唯一写代码的入口） | SD-06 已 confirm |
 | `change <描述>` | 变更：先影响分析，确认后才动 | 任意阶段 |
 | `release <version>` | 版本定论 | 达到发布条件 |
-| `archive <期次>` | 归档冻结 | 该期次任务全 `✅`/`⏸` 且已交付 |
+| `archive <期次>` | 归档冻结（SD-09/10 非前置，未走完的下游草案内容移入 archive、顶层保留索引行残壳） | 该期次任务全 `✅`/`⏸` 且已交付 |
 | `resume` | 新会话接续 | 任意时刻 |
 
 `<stage>` 取值：`requirement` / `product` / `ui` / `tech` / `arch` / `plan` / `execution` / `test` / `deploy` / `ops`。
