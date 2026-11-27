@@ -1,0 +1,8 @@
+{
+  "highlightedCount": 1,
+  "highlighted": [
+    "building-B10"
+  ],
+  "ringCount": 1,
+  "isolated": true
+}

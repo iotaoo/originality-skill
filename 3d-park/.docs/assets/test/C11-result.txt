@@ -1,0 +1,29 @@
+{
+  "before": {
+    "highlighted": [
+      "building-B10"
+    ],
+    "rings": 1
+  },
+  "after": {
+    "highlighted": [],
+    "rings": 0
+  },
+  "panels": {
+    "open": [],
+    "alarmOpen": false,
+    "titles": []
+  },
+  "metrics": {
+    "values": [
+      "87.5%",
+      "36,050kWh/日",
+      "0"
+    ],
+    "labels": [
+      "入驻率",
+      "能耗",
+      "告警数"
+    ]
+  }
+}

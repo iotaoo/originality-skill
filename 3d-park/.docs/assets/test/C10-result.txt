@@ -1,0 +1,29 @@
+{
+  "panels": {
+    "open": [
+      "hud-glass hud-side-panel hud-alarm-panel open"
+    ],
+    "alarmOpen": true,
+    "titles": [
+      "能耗告警"
+    ]
+  },
+  "metrics": {
+    "values": [
+      "87.5%",
+      "36,050kWh/日",
+      "1"
+    ],
+    "labels": [
+      "入驻率",
+      "能耗",
+      "告警数"
+    ]
+  },
+  "visual": {
+    "highlighted": [
+      "building-B10"
+    ],
+    "rings": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "metrics": {
+    "values": [
+      "87.5%",
+      "36,050kWh/日",
+      "0"
+    ],
+    "labels": [
+      "入驻率",
+      "能耗",
+      "告警数"
+    ]
+  },
+  "config": {
+    "occupancyRate": 87.5,
+    "energy": 36050,
+    "alarmCount": 0
+  }
+}

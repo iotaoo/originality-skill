@@ -1,0 +1,35 @@
+{
+  "textures": [
+    [
+      "facade-glass.jpg",
+      1024,
+      1024
+    ],
+    [
+      "facade-stone.jpg",
+      1024,
+      1024
+    ],
+    [
+      "lawn.jpg",
+      1024,
+      1024
+    ],
+    [
+      "road.jpg",
+      1024,
+      1024
+    ]
+  ],
+  "roadRadius": {
+    "min": "95.3",
+    "max": "112.1",
+    "varied": true
+  },
+  "lakeRadius": {
+    "min": "13.6",
+    "max": "29.0",
+    "varied": true
+  },
+  "multiBlockBuildings": 10
+}

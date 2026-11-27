@@ -1,0 +1,93 @@
+[
+  {
+    "step": "进入巡航",
+    "touring": true,
+    "buttons": [
+      "退出漫游",
+      "模拟告警"
+    ]
+  },
+  {
+    "step": "巡航中点楼",
+    "clicked": "B01",
+    "touring": false,
+    "panel": {
+      "open": [
+        "hud-glass hud-side-panel open"
+      ],
+      "alarmOpen": false,
+      "titles": [
+        "星辰中心（主楼）"
+      ]
+    }
+  },
+  {
+    "step": "聚焦态触发告警",
+    "panel": {
+      "open": [
+        "hud-glass hud-side-panel hud-alarm-panel open"
+      ],
+      "alarmOpen": true,
+      "titles": [
+        "能耗告警"
+      ]
+    },
+    "metrics": {
+      "values": [
+        "87.5%",
+        "36,050kWh/日",
+        "1"
+      ],
+      "labels": [
+        "入驻率",
+        "能耗",
+        "告警数"
+      ]
+    }
+  },
+  {
+    "step": "告警态点楼",
+    "panel": {
+      "open": [
+        "hud-glass hud-side-panel open"
+      ],
+      "alarmOpen": false,
+      "titles": [
+        "星辰中心（主楼）"
+      ]
+    },
+    "metrics": {
+      "values": [
+        "87.5%",
+        "36,050kWh/日",
+        "0"
+      ],
+      "labels": [
+        "入驻率",
+        "能耗",
+        "告警数"
+      ]
+    },
+    "visual": {
+      "highlighted": [],
+      "rings": 0
+    }
+  },
+  {
+    "step": "点空白回总览",
+    "panel": {
+      "open": [],
+      "alarmOpen": false,
+      "titles": []
+    },
+    "engine": {
+      "pos": [
+        117.99999999999999,
+        96.00000000000001,
+        205
+      ],
+      "touring": false,
+      "sceneChildren": 5
+    }
+  }
+]

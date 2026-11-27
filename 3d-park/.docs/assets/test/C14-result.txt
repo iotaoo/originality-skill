@@ -1,0 +1,12 @@
+{
+  "status": "阻塞（用户确认暂不验收）",
+  "initialSamples": [14, 14, 13],
+  "retest": [
+    { "config": "headless-angle-gl", "fps": 11, "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)" },
+    { "config": "headed-angle-gl", "fps": 10, "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)" },
+    { "config": "headless-swiftshader-baseline", "fps": 13, "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)" }
+  ],
+  "threshold": 30,
+  "conclusion": "本机三种浏览器配置均为 SwiftShader 软件渲染，无法代表中端桌面 GPU；用户确认暂不考虑性能项，保留阻塞证据，不阻断本期 SD-08 确认。",
+  "consoleErrors": []
+}

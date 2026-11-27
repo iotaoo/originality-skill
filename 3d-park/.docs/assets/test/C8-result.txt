@@ -1,0 +1,23 @@
+{
+  "clickedId": "B01",
+  "afterClose": {
+    "open": [],
+    "alarmOpen": false,
+    "titles": []
+  },
+  "closeCamera": [
+    117.99999999999999,
+    96.00000000000001,
+    205
+  ],
+  "afterBlank": {
+    "open": [],
+    "alarmOpen": false,
+    "titles": []
+  },
+  "blankCamera": [
+    117.99999999999999,
+    96.00000000000001,
+    205
+  ]
+}

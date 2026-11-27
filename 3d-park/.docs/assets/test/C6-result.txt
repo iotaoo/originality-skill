@@ -1,0 +1,28 @@
+{
+  "clickedId": "B01",
+  "point": {
+    "x": 922.6805403849788,
+    "y": 254.20688895114893,
+    "inside": true
+  },
+  "panel": {
+    "open": [
+      "hud-glass hud-side-panel open"
+    ],
+    "alarmOpen": false,
+    "titles": [
+      "星辰中心（主楼）"
+    ]
+  },
+  "cameraBefore": [
+    117.99999999999999,
+    95.99999999999996,
+    205
+  ],
+  "cameraAfter": [
+    2,
+    60,
+    42
+  ],
+  "cameraMoved": true
+}

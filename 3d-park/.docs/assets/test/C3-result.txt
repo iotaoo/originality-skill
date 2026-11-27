@@ -1,0 +1,32 @@
+{
+  "engine": {
+    "pos": [
+      117.99999999999999,
+      95.99999999999996,
+      205
+    ],
+    "touring": false,
+    "sceneChildren": 5
+  },
+  "metrics": {
+    "values": [
+      "87.5%",
+      "36,050kWh/日",
+      "0"
+    ],
+    "labels": [
+      "入驻率",
+      "能耗",
+      "告警数"
+    ]
+  },
+  "buttons": [
+    "漫游",
+    "模拟告警"
+  ],
+  "panels": {
+    "open": [],
+    "alarmOpen": false,
+    "titles": []
+  }
+}

@@ -35,3 +35,6 @@
 - [2026-11-26] 完成：T7 告警演示（M6/M8）——随机楼高亮闪烁+红色扩散圆环、告警详情面板、控制栏按钮与状态互斥；触发/处理/互斥实测通过（修复 2 处原子未清空缺陷），Review 双写 ✅｜原因：T5-T7 批量执行｜影响范围：code/src/scene/alarm/、src/hud/、src/index.css、SD-06、SD-07｜关联：T7
 - [2026-11-26] 完成：T8 漫游巡航（M7/F5）——CatmullRomCurve3 闭环路径动画（消费 parkConfig.cruisePath 8 点，兑现无硬编码）、控制栏漫游开关、stop 补间回总览；路径/退出/FPS 实测通过，Review 双写 ✅｜原因：T8-T9 批量执行｜影响范围：code/src/scene/cruise/、src/scene/SceneEngine.ts、src/hud/、src/index.css、SD-06、SD-07｜关联：T8
 - [2026-11-26] 完成：T9 状态互斥与整体联调（L4/A5）——sceneMachine 纯函数状态机单点收口 A2→A3，全流程 8 步走查与 FPS 复测通过；SD-07 开发执行 T1~T9 全部 ✅｜原因：T8-T9 批量执行｜影响范围：code/src/state/、src/hud/、src/scene/SceneEngine.ts、SD-06、SD-07｜关联：T9
+- [2026-11-27] 起草：SD-08 交付级纵览测试草案（C1~C16，F1~F5/T1~T9 全覆盖、T10 单列；15 通过/0 失败/1 阻塞，逐用例断言与截图证据已生成）｜原因：gen test 用户指令｜影响范围：SD-08-TEST.md、.docs/assets/test/｜关联：gen test；T1~T10
+- [2026-11-27] 澄清：SD-08 三项待确认收敛——C14 用户确认“暂时不考虑”（三种渲染配置复测均为 SwiftShader，保留阻塞证据但不阻断本期确认）、T10 用户确认纳入本期测试与归档基线、SD-02“科技蓝深色 + 发光线条”不再适用（视觉基准以已确认 SD-03/当前渲染为准，文本回写转 change）；阶段态=澄清完成，可 confirm test｜原因：retry test｜影响范围：SD-08-TEST.md、.docs/assets/test/C14-result.txt、Csummary-result.txt｜关联：retry test；T10；SD-02
+- [2026-11-27] 确认：SD-08 测试冻结（C1~C16，15 通过/0 失败/1 阻塞但用户确认 C14 暂不验收；T10 纳入本期基线；无未关闭严重缺陷，validate_docs PASS），阶段态=已确认；生成 SD-09 部署草案｜原因：confirm test｜影响范围：SD-08-TEST.md、SD-09-DEPLOY.md｜关联：confirm test；T10

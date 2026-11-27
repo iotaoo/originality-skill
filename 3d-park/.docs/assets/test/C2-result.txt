@@ -1,0 +1,17 @@
+{
+  "name": "星澜科技园 · 3D 智慧园区",
+  "count": 10,
+  "ids": "B01,B02,B03,B04,B05,B06,B07,B08,B09,B10",
+  "companiesOk": true,
+  "floorsHeightOk": true,
+  "allHaveBlocks": true,
+  "multiBlockCount": 10,
+  "metricsEnergy": 36050,
+  "energySum": 36050,
+  "cruisePoints": 8,
+  "cruiseY": [
+    120
+  ],
+  "alarmTemplates": 4,
+  "loadedName": "星澜科技园 · 3D 智慧园区"
+}

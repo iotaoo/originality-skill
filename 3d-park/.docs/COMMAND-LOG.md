@@ -31,3 +31,9 @@
 | 2026-11-26 | T4 | 门 3 方案块获认可后实现交互层（eventBus/OrbitControls/Raycaster/1s 相机飞行）+ A2→A3 接线；点击/拖拽/缩放实测通过，Review 双写 ✅，git commit 带任务号 | 完成 |
 | 2026-11-26 | T5-T7 | 门 3 合并方案块获认可后实现 HUD 三任务（atoms/信息面板/标题栏/指标卡/告警演示/控制栏）；全链路实测通过并修复 2 处原子未清空缺陷，Review 三任务双写 ✅，git commit 带任务区间 | 完成 |
 | 2026-11-26 | T8-T9 | 门 3 合并方案块获认可后实现巡航+纯函数状态机，A2→A3 单点收口；全流程 8 步走查与 FPS 复测通过，Review 双写 ✅，SD-07 T1~T9 全部完成，git commit 带任务区间 | 完成，建议新会话 `gen test` |
+| 2026-11-27 | gen test | 生成 SD-08 交付级纵览测试草案（C1~C16，F1~F5/T1~T9 全覆盖、T10 单列），执行 build + 浏览器断言并生成逐用例证据 | 完成，15 通过/0 失败/1 阻塞（C14 受 headless 软件渲染限制），待 retry test |
+| 2026-11-27 | validate_docs | gen test 回写后结构校验 | PASS |
+| 2026-11-27 | retry test | 按用户写入 SD-08 的三项决策收敛：C14 暂不验收（三种渲染配置复测均为 SwiftShader）、T10 纳入本期、SD-02 视觉冲突转 change；消除全部 [待确认]，声明可 confirm test | 完成 |
+| 2026-11-27 | validate_docs | retry test 回写后结构校验 | PASS |
+| 2026-11-27 | confirm test | 确认门通过（无残留 [待确认]、无未关闭严重缺陷、C14 用户确认暂不验收、validate_docs PASS），冻结 SD-08 并生成 SD-09 部署草案 | 完成，建议新会话 `retry deploy` |
+| 2026-11-27 | validate_docs | confirm test 回写后结构校验 | PASS |
