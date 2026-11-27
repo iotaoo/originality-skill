@@ -38,3 +38,4 @@
 - [2026-11-27] 起草：SD-08 交付级纵览测试草案（C1~C16，F1~F5/T1~T9 全覆盖、T10 单列；15 通过/0 失败/1 阻塞，逐用例断言与截图证据已生成）｜原因：gen test 用户指令｜影响范围：SD-08-TEST.md、.docs/assets/test/｜关联：gen test；T1~T10
 - [2026-11-27] 澄清：SD-08 三项待确认收敛——C14 用户确认“暂时不考虑”（三种渲染配置复测均为 SwiftShader，保留阻塞证据但不阻断本期确认）、T10 用户确认纳入本期测试与归档基线、SD-02“科技蓝深色 + 发光线条”不再适用（视觉基准以已确认 SD-03/当前渲染为准，文本回写转 change）；阶段态=澄清完成，可 confirm test｜原因：retry test｜影响范围：SD-08-TEST.md、.docs/assets/test/C14-result.txt、Csummary-result.txt｜关联：retry test；T10；SD-02
 - [2026-11-27] 确认：SD-08 测试冻结（C1~C16，15 通过/0 失败/1 阻塞但用户确认 C14 暂不验收；T10 纳入本期基线；无未关闭严重缺陷，validate_docs PASS），阶段态=已确认；生成 SD-09 部署草案｜原因：confirm test｜影响范围：SD-08-TEST.md、SD-09-DEPLOY.md｜关联：confirm test；T10
+- [2026-11-27] 归档：T1-T10 一期（开发 + 测试）归档——SD-01~SD-08 与 assets/ui、assets/test 原样移入 archive/T1-T10/ 并加相对路径基准注记，主文档仅保留索引行；C14 暂不验收、T10 纳入本期基线；版本态=已归档，编号 T1~T10/C1~C16 冻结不复用；SD-09 部署草案与 SD-10 运维模板保留未归档｜原因：archive 用户指令｜影响范围：.docs/archive/T1-T10/、SD-01~SD-08、SD-00-CONTEXT.md｜关联：archive T1-T10

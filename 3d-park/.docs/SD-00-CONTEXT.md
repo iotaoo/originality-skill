@@ -5,23 +5,23 @@
 > "下一步"必须写到新会话可直接执行的命令粒度。阶段 confirm 后或上下文过长时，建议用户开启新会话。
 
 - 最后核对时间：2026-11-27
-- 本次工作模式：部署
-- 当前阶段：SD-09 部署方案起草（SD-08 已 `confirm test` 冻结）
+- 本次工作模式：归档
+- 当前阶段：SD-09 部署方案起草（T1-T10 一期已归档）
 - 当前任务：无（SD-09 待 `retry deploy` / `confirm deploy`）
-- 整体状态：测试已冻结；部署草案已生成，含环境清单、发布流程、DEP1、回滚方案，待澄清
-- 下一步：用户发 `retry deploy` 澄清目标环境、DEP1 执行人、回滚基线、C14 是否补测；澄清后发 `confirm deploy` 生成 SD-10 运维草案；SD-02 回写与 T10 编号登记另发 `change`
+- 整体状态：版本态=已归档；归档编号 T1~T10 / C1~C16 冻结不复用；SD-09/SD-10 仍在未归档链路
+- 下一步：用户发 `retry deploy` 澄清目标环境、DEP1 执行人、回滚基线、C14 是否补测；澄清后发 `confirm deploy` 生成 SD-10 运维草案；SD-02 回写与 T10 编号登记另发 `change`（归档后走续期链，不改冻结快照）
 
 ## 活跃条目索引
-- 需求基准：SD-01-REQUIREMENT.md（R1~R5，已确认冻结 2026-11-26）
-- 产品范围：SD-02-PRODUCT.md（F1~F5，已确认冻结 2026-11-26；视觉表述差异待 `change` 回写，以 SD-03 为准）
-- 界面方案：SD-03-UI.md（P1~P3，已确认冻结 2026-11-26；参考图 ref-park-aerial.png + SVG 线框 ×3 于 .docs/assets/ui/）
-- 技术栈：SD-04-TECH-SELECT.md（D1~D6，已冻结；D5 经 2026-11-26 change 修订为 mock 配置模块 + jotai 原子化状态）
-- 技术方案：SD-05-ARCHITECTURE.md（五层架构、M1~M9、A1~A5 内部契约、非功能设计、园区布局 B01~B10、工程约定；已确认冻结 2026-11-26）
-- 任务表：SD-06-PLAN.md / SD-07-TASK.md（MS1~MS3、T1~T9 双写一致且全部 ✅；SD-06 已 confirm plan 冻结 2026-11-26，SD-07 执行完成；T10 视觉升级已确认纳入本期归档基线，编号登记另走 `change`）
-- 测试：SD-08-TEST.md（C1~C16 已 `confirm test` 冻结；15 通过/0 失败/1 阻塞但 C14 用户确认暂不验收；证据 .docs/assets/test/）
-- 部署：SD-09-DEPLOY.md（DEP1 草案，待澄清）
-- 运维：SD-10-OPS.md（O/INC 编号，未生成）
-- 变更与版本：SD-CHANGELOG.md；archive/<期次>/（无）
+- 需求基准：archive/T1-T10/SD-01-REQUIREMENT.md（R1~R5，已归档）
+- 产品范围：archive/T1-T10/SD-02-PRODUCT.md（F1~F5，已归档；视觉表述差异以 SD-03 为准，后续 change 走续期）
+- 界面方案：archive/T1-T10/SD-03-UI.md（P1~P3 已归档；参考图与 SVG 线框在 archive/T1-T10/assets/ui/）
+- 技术栈：archive/T1-T10/SD-04-TECH-SELECT.md（D1~D6 已归档；D5 经 change 修订为 mock 配置模块 + jotai）
+- 技术方案：archive/T1-T10/SD-05-ARCHITECTURE.md（五层架构、M1~M9、A1~A5、B01~B10，已归档）
+- 任务表：archive/T1-T10/SD-06-PLAN.md / SD-07-TASK.md（T1~T9 全部 ✅；T10 纳入本期测试与归档基线，编号登记走续期 change）
+- 测试：archive/T1-T10/SD-08-TEST.md（C1~C16 已确认冻结；15 通过/0 失败/1 阻塞但 C14 暂不验收；证据在 archive/T1-T10/assets/test/）
+- 部署：SD-09-DEPLOY.md（DEP1 草案，待澄清，未归档）
+- 运维：SD-10-OPS.md（O/INC 编号，未生成，未归档）
+- 变更与版本：SD-CHANGELOG.md；archive/T1-T10/（T1-T10 一期已归档）
 
 ## 待确认项
 - SD-09：目标客户环境（本地开发机直接演示 / 独立演示机 / 离线静态托管）及地址端口是否固定。

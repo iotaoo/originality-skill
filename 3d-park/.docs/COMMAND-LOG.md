@@ -37,3 +37,5 @@
 | 2026-11-27 | validate_docs | retry test 回写后结构校验 | PASS |
 | 2026-11-27 | confirm test | 确认门通过（无残留 [待确认]、无未关闭严重缺陷、C14 用户确认暂不验收、validate_docs PASS），冻结 SD-08 并生成 SD-09 部署草案 | 完成，建议新会话 `retry deploy` |
 | 2026-11-27 | validate_docs | confirm test 回写后结构校验 | PASS |
+| 2026-11-27 | archive T1-T10 | 冻结开发+测试一期：SD-01~SD-08 与 UI/测试证据迁至 archive/T1-T10/ 并加路径基准注记，主文档留索引行，版本态置已归档，编号冻结 | 完成 |
+| 2026-11-27 | validate_docs | archive T1-T10 回写后结构校验（首次因 CONTEXT 阶段行未匹配 SD-xx 格式误报，修正后 PASS） | PASS |
