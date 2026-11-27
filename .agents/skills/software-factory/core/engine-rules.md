@@ -35,7 +35,7 @@
 - `source/` **预建**并内置 `README.md` 说明文件（按模板 `source-README.md` 拷入），用途写明"用户提供的只读原始材料（需求原文、参考截图、旧版本文档等），流程文档只引用不改写"；无原始材料时目录保留说明文件即可。
 - `.docs/COMMAND-LOG.md` 随 `create project` 按模板创建：每个流程命令执行后追加一行（时间、命令、作用、结果），只追加不回改——生成资料有迹可循。
 - 各阶段文档在 `gen <stage>` 时按模板创建（注册表 `enabled` 的阶段才可 gen）。全部阶段当前已启用。
-- 期次与续期：`.docs/` 顶层永远是**活跃期次**的 SD-xx 文档；每期完成后 `release <版本>` + `archive <期次>` 把顶层 SD 文档整体平级移入 `archive/<期次>/`，各期次平级排列、不嵌套。归档后开始新一期（续期）时直接在 `.docs/` 顶层新建 SD 文档，主 CONTEXT 的 `基线期次` 记为 `archive/<基期>/`，编号接续基线最大值；`SD-CHANGELOG.md`、`COMMAND-LOG.md`、主 CONTEXT 与 `assets/` 始终留在 `.docs/` 根，不随期次迁移。续期溯源标注见 `archive-rules.md`。
+- 期次与续期：`.docs/` 顶层永远是**活跃期次**的 SD-xx 文档；每期完成后 `release <版本>` + `archive <期次>` 把顶层 SD 文档整体平级移入 `archive/<期次>/`，各期次平级排列、不嵌套。归档后开始新一期（续期）时先做**续期初始化**（一次性回写主 CONTEXT：当前阶段重置 `SD-01 需求`、当前任务/待确认项清空、版本态 `续期中`、工作模式 `完整周期续期`/`增量续期`、`基线期次` 记 `archive/<基期>/`，见 `archive-rules.md`）——续期是新一轮阶段态，确认门按新一轮判定；随后在 `.docs/` 顶层新建 SD 文档，编号接续基线最大值；`SD-CHANGELOG.md`、`COMMAND-LOG.md`、主 CONTEXT 与 `assets/` 始终留在 `.docs/` 根，不随期次迁移。续期溯源标注见 `archive-rules.md`。
 - 兼容：校验脚本对根目录直接放 SD 文档的旧布局同样识别（优先 `.docs/`）。
 
 ## 阶段推进流程
@@ -92,4 +92,4 @@
 
 ## 校验
 
-每次正式文档回写后运行 `python3 scripts/validate_docs.py <project_dir> <skill_root>`；出现 FAIL 必须先修复结构再推进。
+每次正式文档回写后运行 `python3 scripts/validate_docs.py <project_dir> <skill_root>`；出现 FAIL 必须先修复结构再推进。文档齐全校验按 CONTEXT 当前阶段裁剪——只强制已到达阶段（order <= 当前阶段）的文档存在，未到达阶段缺失不阻断；增量续期豁免文档齐全校验。

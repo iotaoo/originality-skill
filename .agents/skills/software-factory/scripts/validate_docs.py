@@ -94,13 +94,28 @@ def main():
         reg = json.load(f)
     enabled = [s for s in reg["stages"] if s["enabled"]]
 
-    # 1. 启用阶段文档齐全（SD-00 主 CONTEXT 始终在 .docs/ 根；增量续期豁免——顶层仅要求受影响文档存在）
+    # 1. 阶段文档存在性：按 CONTEXT 当前阶段裁剪——只强制已到达阶段（order <= 当前阶段）存在，
+    #    未到达阶段缺失不报错（中途校验不阻断）；当前阶段解析不到（如"已交付"）时按全量强制；
+    #    增量续期豁免除 SD-00 外全部（顶层仅要求受影响文档存在）
     ctx_text = read(os.path.join(main_docs, "SD-00-CONTEXT.md"))
-    incremental = bool(ctx_text) and bool(re.search(r"本次工作模式：[^\n]*增量", ctx_text))
+    # 工作模式取值截断到注释/占位符之前，避免命中模板枚举尾巴里的"增量续期"字样
+    wm = re.search(r"本次工作模式：\s*([^#<\n]+)", ctx_text or "")
+    work_mode = wm.group(1).strip() if wm else ""
+    incremental = "增量" in work_mode
+    confirmed_order = None
+    if ctx_text:
+        m = re.search(r"当前阶段：\s*<?\s*SD-(\d{2})", ctx_text)
+        if m:
+            confirmed_order = int(m.group(1))
     for s in enabled:
         base = main_docs if s["id"] == "SD-00" else docs
-        if read(os.path.join(base, s["template"])) is None and not (incremental and s["id"] != "SD-00"):
-            ERRORS.append(f'缺少启用阶段文档：{s["template"]}')
+        if read(os.path.join(base, s["template"])) is not None:
+            continue
+        if s["id"] != "SD-00" and incremental:
+            continue  # 增量续期豁免
+        if confirmed_order is not None and s["order"] > confirmed_order:
+            continue  # 未到达阶段：文档缺失不阻断
+        ERRORS.append(f'缺少启用阶段文档：{s["template"]}')
 
     # 2. CHANGELOG 存在且四段式
     log = read(os.path.join(main_docs, "SD-CHANGELOG.md"))
@@ -120,12 +135,7 @@ def main():
             if field not in ctx:
                 ERRORS.append(f"CONTEXT 缺少字段：{field}")
 
-    # 4. 已确认阶段不得残留 [待确认]（依据 CONTEXT 当前阶段判定；解析不到时保守只查 SD-01）
-    confirmed_order = None
-    if ctx:
-        m = re.search(r"当前阶段：\s*<?\s*SD-(\d{2})", ctx)
-        if m:
-            confirmed_order = int(m.group(1))
+    # 4. 已确认阶段不得残留 [待确认]（confirmed_order 在第 1 项解析；解析不到时保守只查 SD-01）
     for s in enabled:
         if s["order"] < 1:
             continue
@@ -177,23 +187,43 @@ def main():
         if m:
             baseline = m.group(1).strip()
     if baseline and baseline not in ("无", "无（首期）", "-"):
-        prod = read(os.path.join(docs, "SD-02-PRODUCT.md")) or ""
-        trace_rows = table_column(prod, "溯源")
-        if not trace_rows and re.search(r"(?m)^\s*\|\s*F\d+", prod):
-            WARNINGS.append("续期期次 SD-02 功能清单缺少「溯源」列（新增 / 改造F<n>）")
-        for line, cell in trace_rows:
-            if not re.match(r"\|\s*F\d+", line.strip()):
-                continue
-            if not (re.fullmatch(r"新增", cell) or re.fullmatch(r"改造F\d+", cell)):
-                WARNINGS.append(f"续期期次 SD-02 功能行溯源列应为 新增/改造F<n>：{cell or '空'}｜{line.strip()[:40]}")
-        base_rows = table_column(plan, "基线")
-        if not base_rows and re.search(r"(?m)^\s*\|\s*T\d+\s*\|", plan):
-            WARNINGS.append("续期期次 PLAN 任务表缺少「基线」列（改造类填基线 T<n>，新增填 —）")
-        for line, cell in base_rows:
-            if not re.match(r"\|\s*T\d+\s*\|", line.strip()):
-                continue
-            if not (re.fullmatch(r"T\d+", cell) or re.fullmatch(r"—+", cell)):
-                WARNINGS.append(f"续期期次 PLAN 任务行基线列应为 基线T<n>/—：{cell or '空'}｜{line.strip()[:40]}")
+        # 双保险：仅在"版本态=续期中"的前提下，当前阶段仍是归档态/高位阶段且顶层 SD-01 缺失时，
+        # 提示疑似漏做续期初始化（应重置当前阶段=SD-01 需求）；续期合法推进到部署/运维（SD-01 已存在）
+        # 或续期完成已归档（版本态=已归档）时不告警，避免噪声
+        vm = re.search(r"^-\s*版本态：\s*(\S+)", ctx or "", re.M)
+        renewal_state = bool(vm) and "续期中" in vm.group(1)
+        if not vm:
+            # W1：gate 必须有迹可循——缺版本态字段时明确告知校验处于关闭状态，不得静默跳过
+            WARNINGS.append('续期项目（基线期次非"无"）缺少「版本态」字段，请按 CONTEXT 模板补齐（开发中/已定论/已归档/续期中）；补齐前续期态判别与溯源校验处于关闭状态')
+        if renewal_state and ctx:
+            cm = re.search(r"当前阶段：\s*([^\n]+)", ctx)
+            # SD-01 判活跃：存在且含 R 条目；归档残壳（索引行）或缺失视为未初始化
+            sd01_text = read(os.path.join(docs, "SD-01-REQUIREMENT.md")) or ""
+            sd01_dormant = not re.search(r"(?m)^-\s*R\d+", sd01_text)
+            if cm and sd01_dormant:
+                stage_txt = cm.group(1)
+                sm = re.search(r"SD-(\d{2})", stage_txt)
+                if ("已交付" in stage_txt and sm is None) or (sm and int(sm.group(1)) >= 9):
+                    WARNINGS.append('续期期次已开始但当前阶段仍为归档态/高位阶段，疑似未做续期初始化（应重置当前阶段=SD-01 需求，见 archive-rules.md 续期初始化步骤）')
+        # 溯源列校验仅在版本态=续期中时执行；续期完成归档后顶层只剩索引行，不应再要求溯源列
+        if renewal_state:
+            prod = read(os.path.join(docs, "SD-02-PRODUCT.md")) or ""
+            trace_rows = table_column(prod, "溯源")
+            if not trace_rows and re.search(r"(?m)^\s*\|\s*F\d+", prod):
+                WARNINGS.append("续期期次 SD-02 功能清单缺少「溯源」列（新增 / 改造F<n>）")
+            for line, cell in trace_rows:
+                if not re.match(r"\|\s*F\d+", line.strip()):
+                    continue
+                if not (re.fullmatch(r"新增", cell) or re.fullmatch(r"改造F\d+", cell)):
+                    WARNINGS.append(f"续期期次 SD-02 功能行溯源列应为 新增/改造F<n>：{cell or '空'}｜{line.strip()[:40]}")
+            base_rows = table_column(plan, "基线")
+            if not base_rows and re.search(r"(?m)^\s*\|\s*T\d+\s*\|", plan):
+                WARNINGS.append("续期期次 PLAN 任务表缺少「基线」列（改造类填基线 T<n>，新增填 —）")
+            for line, cell in base_rows:
+                if not re.match(r"\|\s*T\d+\s*\|", line.strip()):
+                    continue
+                if not (re.fullmatch(r"T\d+", cell) or re.fullmatch(r"—+", cell)):
+                    WARNINGS.append(f"续期期次 PLAN 任务行基线列应为 基线T<n>/—：{cell or '空'}｜{line.strip()[:40]}")
 
     for w in WARNINGS:
         print(f"WARN: {w}")

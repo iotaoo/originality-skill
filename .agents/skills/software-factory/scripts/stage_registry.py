@@ -102,8 +102,23 @@ def cmd_next(reg, project_dir):
         exists = os.path.exists(doc)
         print(f'  {s["id"]} {s["name"]:<8} 文档{"存在" if exists else "缺失"}')
     archived = os.path.isdir(os.path.join(main_docs, "archive")) and bool(os.listdir(os.path.join(main_docs, "archive")))
+    # in_renewal 需同时满足：基线期次非"无" 且 CONTEXT 版本态=续期中——续期完成归档后版本态已置"已归档"，
+    # 基线期次虽指向旧期次也不得再提示"续期起草中"（v2→v3 接缝）
+    vm = None
+    if os.path.exists(ctx_path):
+        with open(ctx_path, encoding="utf-8") as f:
+            vm = re.search(r"^-\s*版本态：\s*(\S+)", f.read(), re.M)
+    baseline_set = bool(baseline) and baseline not in ("无", "无（首期）", "-")
+    renewal_state = bool(vm) and "续期中" in vm.group(1)
+    vm_missing = baseline_set and vm is None  # 缺版本态字段：判别不可靠，给中性提示而非归档/续期结论
+    in_renewal = baseline_set and renewal_state
     if archived and not plan_ids and not task_ids:
-        print("  项目已归档。开始新一期（续期）：change <新一期需求描述>，走归档续期流程（见 core/archive-rules.md）")
+        if in_renewal:
+            print("  续期起草中：下一步 gen requirement 起草新一期需求（澄清后 confirm requirement；见 core/archive-rules.md）")
+        elif vm_missing:
+            print('  检测到基线期次但 CONTEXT 缺少「版本态」字段，无法判别续期中/已归档；请按 CONTEXT 模板补齐版本态（开发中/已定论/已归档/续期中）后重试')
+        else:
+            print("  项目已归档。开始新一期（续期）：change <新一期需求描述>，走归档续期流程（见 core/archive-rules.md）")
         return 0
     done = [n for n in sorted(plan_ids, key=int) if re.search(rf"(?m)^\s*\|\s*T{n}\s*\|[^\n]*✅", plan_text)]
     todo = sorted(plan_ids - set(done), key=int)
@@ -115,7 +130,11 @@ def cmd_next(reg, project_dir):
     elif plan_ids:
         print("  全部任务已 Review，建议 release <version>")
     else:
-        if archived:
+        if in_renewal:
+            print("  续期起草中：下一步 gen requirement 起草新一期需求（澄清后 confirm requirement；见 core/archive-rules.md）")
+        elif vm_missing:
+            print('  检测到基线期次但 CONTEXT 缺少「版本态」字段，无法判别续期中/已归档；请按 CONTEXT 模板补齐版本态（开发中/已定论/已归档/续期中）后重试')
+        elif archived:
             print('  项目已归档。开始新一期（续期）：change <新一期需求描述>，走归档续期流程（见 core/archive-rules.md）')
         else:
             print("  尚未生成任务，先确认 SD-06-PLAN")
